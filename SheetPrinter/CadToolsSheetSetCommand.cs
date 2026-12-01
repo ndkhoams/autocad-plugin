@@ -403,6 +403,7 @@ namespace CADtools
                 : null;
             object previousStandardsCheck = null;
             bool standardsCheckCaptured = false;
+            string previousFontAlt = null;
             Form progressForm = null;
             Label progressLabel = null;
             ProgressBar progressBar = null;
@@ -424,6 +425,9 @@ namespace CADtools
                     AcadApp.SetSystemVariable("STANDARDSCHECK", 0);
                 }
                 catch { }
+
+                // Thieu font -> tu thay (ca bigfont), khong hien hop thoai lam bo qua sheet.
+                previousFontAlt = EnsureFontAltForPrint();
 
                 if (merged) Directory.CreateDirectory(temporaryDirectory);
 
@@ -515,7 +519,16 @@ namespace CADtools
                         sheetDocument = FindOpenDocument(sheet.DwgPath);
                         if (sheetDocument == null)
                         {
-                            sheetDocument = AcadApp.DocumentManager.Open(sheet.DwgPath, false);
+                            try
+                            {
+                                sheetDocument = AcadApp.DocumentManager.Open(sheet.DwgPath, false);
+                            }
+                            catch (Exception openEx)
+                            {
+                                // Mo that bai (thuong do hop thoai thieu font): bat buoc mo lai 1 lan.
+                                System.Diagnostics.Trace.WriteLine("[SSP-OPTIONAL] Mo DWG that bai, thu mo lai: " + sheet.DwgPath + " - " + openEx.Message);
+                                sheetDocument = AcadApp.DocumentManager.Open(sheet.DwgPath, false);
+                            }
                             openedDocuments.Add(sheetDocument);
                         }
 
@@ -636,6 +649,8 @@ namespace CADtools
                 {
                     try { AcadApp.SetSystemVariable("STANDARDSCHECK", previousStandardsCheck); } catch { }
                 }
+
+                RestoreFontAlt(previousFontAlt);
 
                 try { if (!string.IsNullOrWhiteSpace(temporaryDirectory) && Directory.Exists(temporaryDirectory)) Directory.Delete(temporaryDirectory, true); } catch { }
             }
@@ -841,6 +856,34 @@ namespace CADtools
         // Tam thoi tat ghi file _ssm_plot_diagnostics.log khi in tuy chon.
         private static bool EnablePlotDiagnostics = false;
 
+        // Dam bao FONTALT co font thay the cho ca font thuong lan BIGFONT truoc khi mo DWG de in:
+        // ban ve thieu font (nhat la bigfont) se duoc AutoCAD tu thay font va mo ngay,
+        // khong hien hop thoai thieu font lam lenh in bo qua sheet. Tra ve FONTALT cu de khoi phuc sau in.
+        private static string EnsureFontAltForPrint()
+        {
+            try
+            {
+                string current = AcadApp.GetSystemVariable("FONTALT") as string ?? "";
+                // FONTALT = "<font thuong>,<bigfont>"; thieu phan bigfont thi bigfont thieu se bi hoi.
+                string[] parts = current.Split(',');
+                string regular = parts.Length > 0 ? parts[0].Trim() : "";
+                string big = parts.Length > 1 ? parts[1].Trim() : "";
+                if (string.IsNullOrWhiteSpace(regular)) regular = "simplex.shx";
+                if (string.IsNullOrWhiteSpace(big)) big = "bigfont.shx";
+                string ensured = regular + "," + big;
+                if (!string.Equals(ensured, current, StringComparison.OrdinalIgnoreCase))
+                    AcadApp.SetSystemVariable("FONTALT", ensured);
+                return current;
+            }
+            catch { return null; }
+        }
+
+        private static void RestoreFontAlt(string previous)
+        {
+            if (previous == null) return;
+            try { AcadApp.SetSystemVariable("FONTALT", previous); } catch { }
+        }
+
         private static bool PublishToPdf(DsdEntryCollection entries, string destPdf, string outDir, SheetType type, Editor ed)
         {
 
@@ -850,6 +893,7 @@ namespace CADtools
             short filedia = (short)AcadApp.GetSystemVariable("FILEDIA");
             AcadApp.SetSystemVariable("BACKGROUNDPLOT", 0);
             AcadApp.SetSystemVariable("FILEDIA", 0); // TAT hop thoai "Specify PDF File"
+            string prevFontAlt = EnsureFontAltForPrint(); // thieu font -> tu thay, khong hoi, khong bo sheet
             string dsdFile = Path.Combine(outDir, "_ssm_batch.dsd");
             try
             {
@@ -924,6 +968,7 @@ namespace CADtools
 
                 AcadApp.SetSystemVariable("BACKGROUNDPLOT", bp);
                 AcadApp.SetSystemVariable("FILEDIA", filedia);
+                RestoreFontAlt(prevFontAlt);
                 if (File.Exists(dsdFile)) File.Delete(dsdFile);
             }
         }
