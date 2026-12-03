@@ -38,6 +38,7 @@ namespace CADtools
         private ComboBox _cbSortOrder;
         private ComboBox _cbCompareCorner;
         private ComboBox _cbFunction;
+        private Button _btnPickAgain;
         private string _blockName = "KHUNG";
         // Fit luôn bật -> bỏ checkbox khỏi UI
         private DataGridView _grid;
@@ -532,7 +533,7 @@ namespace CADtools
             // Go tay ten khung o che do Block thi ghi nho de khoi phuc sau khi thoat che do LINE
             _txtBlockName.TextChanged += (s, e) => { if (string.IsNullOrWhiteSpace(_lineLayer)) _blockName = _txtBlockName.Text; };
             // Dropdown chon chuc nang thay 2 nut Chon khung / Chon LINE: chon muc nao chay chuc nang do
-            _cbFunction = new ComboBox { Left = 14, Top = 82, Width = 282, Height = 28, DropDownStyle = ComboBoxStyle.DropDownList };
+            _cbFunction = new ComboBox { Left = 14, Top = 82, Width = 137, Height = 28, DropDownStyle = ComboBoxStyle.DropDownList };
             _cbFunction.Items.AddRange(new object[] { "Chọn khung", "Chọn LINE" });
             _cbFunction.SelectedIndex = string.IsNullOrWhiteSpace(_lineLayer) ? 0 : 1;
             _cbFunction.SelectionChangeCommitted += (s, e) =>
@@ -542,6 +543,14 @@ namespace CADtools
             };
             _cbFunction.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbFunction);
+            // Nut Chon: quay lai ban ve pick block/LINE theo chuc nang dang chon (ke ca chon lai cung chuc nang)
+            _btnPickAgain = new RoundedButton { Text = "Chọn" };
+            _btnPickAgain.Click += (s, e) =>
+            {
+                if (_cbFunction.SelectedIndex == 0) PickBlockName(); else PickLineLayer();
+                UpdateModeDisplay();
+            };
+            PlaceBtn(card1, _btnPickAgain, 159, 82, 137);
             PlaceBtn(card1, _btnFilterWindow, 304, 82, 137);
             PlaceBtn(card1, _btnRefresh, 449, 82, 137);
             StylePrimary(_btnRefresh); // Search mau xanh primary cho noi bat nhu nut In PDF
@@ -662,7 +671,8 @@ namespace CADtools
                     {
                         _txtBlockName.Width = Math.Max(120, w - 28);
                         int bw = Math.Max(80, (w - 52) / 4);
-                        if (_cbFunction != null) { _cbFunction.Left = 14; _cbFunction.Width = 2 * bw + 8; }
+                        if (_cbFunction != null) { _cbFunction.Left = 14; _cbFunction.Width = bw; }
+                        if (_btnPickAgain != null) { _btnPickAgain.Left = 14 + (bw + 8); _btnPickAgain.Width = bw; }
                         _btnFilterWindow.Left = 14 + 2 * (bw + 8); _btnFilterWindow.Width = bw;
                         _btnRefresh.Left = 14 + 3 * (bw + 8); _btnRefresh.Width = bw;
                         int cw = Math.Max(120, (w - 36) / 2);
