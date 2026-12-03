@@ -38,6 +38,7 @@ namespace CADtools
         private ComboBox _cbSortOrder;
         private ComboBox _cbCompareCorner;
         private ComboBox _cbFunction;
+        private string _blockName = "KHUNG";
         // Fit luôn bật -> bỏ checkbox khỏi UI
         private DataGridView _grid;
         private Button _btnPrint;
@@ -525,15 +526,11 @@ namespace CADtools
             card1.Margin = new Padding(0, 0, 4, 0);
 
             card1.Controls.Add(FieldLabel("Khung tên", 14, 32, 200));
-            _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 386; _txtBlockName.Height = 25;
+            _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 574; _txtBlockName.Height = 25;
             _txtBlockName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_txtBlockName);
-            // Nhan hien ten layer cua line mau khi dang o che do LINE (che do Block thi de trong)
-            _lblLineLayer.Left = 408; _lblLineLayer.Top = 52; _lblLineLayer.Width = 178; _lblLineLayer.Height = 20;
-            _lblLineLayer.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-            _lblLineLayer.Font = new System.Drawing.Font(_lblLineLayer.Font, System.Drawing.FontStyle.Bold);
-            _lblLineLayer.ForeColor = VcPrimary;
-            card1.Controls.Add(_lblLineLayer);
+            // Go tay ten khung o che do Block thi ghi nho de khoi phuc sau khi thoat che do LINE
+            _txtBlockName.TextChanged += (s, e) => { if (string.IsNullOrWhiteSpace(_lineLayer)) _blockName = _txtBlockName.Text; };
             // Dropdown chon chuc nang thay 2 nut Chon khung / Chon LINE: chon muc nao chay chuc nang do
             _cbFunction = new ComboBox { Left = 14, Top = 82, Width = 282, Height = 28, DropDownStyle = ComboBoxStyle.DropDownList };
             _cbFunction.Items.AddRange(new object[] { "Chọn khung", "Chọn LINE" });
@@ -663,12 +660,11 @@ namespace CADtools
                     int w = _card1.ClientSize.Width;
                     if (w > 100)
                     {
-                        _txtBlockName.Width = Math.Max(120, w - 216);
+                        _txtBlockName.Width = Math.Max(120, w - 28);
                         int bw = Math.Max(80, (w - 52) / 4);
                         if (_cbFunction != null) { _cbFunction.Left = 14; _cbFunction.Width = 2 * bw + 8; }
                         _btnFilterWindow.Left = 14 + 2 * (bw + 8); _btnFilterWindow.Width = bw;
                         _btnRefresh.Left = 14 + 3 * (bw + 8); _btnRefresh.Width = bw;
-                        _lblLineLayer.Left = Math.Max(330, w - 194); _lblLineLayer.Width = 178;
                         int cw = Math.Max(120, (w - 36) / 2);
                         _cbSortOrder.Width = cw;
                         int left2 = 14 + cw + 8;
@@ -1390,6 +1386,7 @@ namespace CADtools
                         if (bar >= 0 && bar < name.Length - 1) name = name.Substring(bar + 1);
 
                         _txtBlockName.Text = name;
+                        _blockName = name;
 
                         // Chọn khung = chuyển hẳn về chế độ BLOCK (tắt chế độ LINE nếu đang bật)
                         _lineLayer = null;
@@ -1423,10 +1420,8 @@ namespace CADtools
         {
             try
             {
-                if (_lblLineLayer != null)
-                    _lblLineLayer.Text = string.IsNullOrWhiteSpace(_lineLayer)
-                        ? ""
-                        : "Layer line: " + _lineLayer;
+                if (_txtBlockName != null)
+                    _txtBlockName.Text = !string.IsNullOrWhiteSpace(_lineLayer) ? _lineLayer : (_blockName ?? "");
                 if (_cbFunction != null)
                     _cbFunction.SelectedIndex = string.IsNullOrWhiteSpace(_lineLayer) ? 0 : 1;
             }
