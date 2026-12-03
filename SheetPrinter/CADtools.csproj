@@ -66,8 +66,17 @@
 		</COMFileReference>
 	</ItemGroup>
 
-	<Target Name="UpdateBuildTimestamp" BeforeTargets="CoreCompile;BuildAll" Condition="'$(BuildAllApiGroups)' != 'true' AND '$(DesignTimeBuild)' != 'true'">
-		<Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\UpdateBuildTimestamp.ps1&quot; -SourceFile &quot;$(MSBuildProjectDirectory)\UpdateCommands.cs&quot;" />
+	<!-- Dong dau thoi gian build vao BAN COPY trong obj (UpdateCommands.g.cs) va compile ban copy do,
+	     KHONG sua truc tiep UpdateCommands.cs: build khong con lam ban file nguon dang duoc Git theo doi
+	     (truoc day moi lan build la 1 thay doi local chua commit -> de conflict BuildTimestamp khi sync).
+	     Const trong UpdateCommands.cs giu vai tro moc phat hanh: moi lan push thay doi can bump no
+	     de SPUPDATE/Worker doc duoc phien ban moi nhat. Design-time build (IntelliSense) dung file goc. -->
+	<Target Name="UpdateBuildTimestamp" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'">
+		<Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\UpdateBuildTimestamp.ps1&quot; -SourceFile &quot;$(MSBuildProjectDirectory)\UpdateCommands.cs&quot; -OutputFile &quot;$(IntermediateOutputPath)UpdateCommands.g.cs&quot;" />
+		<ItemGroup>
+			<Compile Remove="UpdateCommands.cs" />
+			<Compile Include="$(IntermediateOutputPath)UpdateCommands.g.cs" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="BuildAll">
