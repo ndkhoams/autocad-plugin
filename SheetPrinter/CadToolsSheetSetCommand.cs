@@ -175,6 +175,8 @@ namespace CADtools
                 if (keepOutDir != null) form.OutputDir = keepOutDir;
                 if (keepTemplate != null) form.Template = keepTemplate;
                 if (keepMerged) form.Merged = true;
+                // Giu form SSP luon noi tren cung: click ra ban ve / chuyen ung dung khong lam form bien mat xuong duoi CAD
+                form.TopMost = true;
                 {
                     var dlgResult = AcadApp.ShowModalDialog(form);
 
