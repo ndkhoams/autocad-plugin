@@ -98,18 +98,18 @@ namespace CADtools
             BackColor = Color.FromArgb(250, 250, 250);
 
             // ===== Card 1: Sheet Set & ten file PDF =====
-            card1 = MakeCard(16, 10, 712, 168, "1. Sheet Set & tên file PDF", AnchorStyles.Top | AnchorStyles.Left, true);
+            card1 = MakeCard(16, 10, 712, 180, "1. Sheet Set & tên file PDF", AnchorStyles.Top | AnchorStyles.Left, true);
             card1.Controls.Add(FieldLabel("Tệp Sheet Set (.dst)", 14, 31, 300));
             txtDstPath = new TextBox
             {
-                Left = 14, Top = 56, Width = 612, Height = 25,
+                Left = 14, Top = 62, Width = 612, Height = 25,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
                 ReadOnly = true,
                 Text = currentDstPath ?? ""
             };
             card1.Controls.Add(txtDstPath);
-            btnDstBrowse = new RoundedButton { Text = "...", Left = 634, Top = 55, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnDstBrowse = new RoundedButton { Text = "...", Left = 634, Top = 61, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnDstBrowse);
             btnDstBrowse.Click += (s, e) =>
             {
@@ -129,10 +129,10 @@ namespace CADtools
             };
             card1.Controls.Add(btnDstBrowse);
 
-            card1.Controls.Add(FieldLabel("Tên file PDF", 14, 88, 300));
+            card1.Controls.Add(FieldLabel("Tên file PDF", 14, 94, 300));
             txtTemplate = new TextBox
             {
-                Left = 14, Top = 115, Width = 396, Height = 25,
+                Left = 14, Top = 127, Width = 396, Height = 25,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
                 Text = "$(SheetNumber)-Sht$(SHT)-($(Revision))"
@@ -141,17 +141,17 @@ namespace CADtools
             card1.Controls.Add(txtTemplate);
 
             // Add Field dang dropdown + nut Add cung hang Ten file PDF: chon field roi bam Add de chen $(Field) vao ten file PDF
-            var lblAdd = FieldLabel("Add Field:", 418, 88, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
-            cbField = new ComboBox { Left = 418, Top = 115, Width = 208, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblAdd = FieldLabel("Add Field:", 418, 94, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
+            cbField = new ComboBox { Left = 418, Top = 127, Width = 208, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             BuildFieldList();
             card1.Controls.Add(cbField);
-            btnAddField = new RoundedButton { Text = "Add", Left = 634, Top = 114, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnAddField = new RoundedButton { Text = "Add", Left = 634, Top = 126, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnAddField);
             btnAddField.Click += (s, e) => InsertFieldToken();
             card1.Controls.Add(btnAddField);
 
             // ===== Card 2: Xuat PDF =====
-            card2 = MakeCard(736, 10, 708, 168, "2. Xuất PDF", AnchorStyles.Top | AnchorStyles.Left, true);
+            card2 = MakeCard(736, 10, 708, 180, "2. Xuất PDF", AnchorStyles.Top | AnchorStyles.Left, true);
             chkMerged = new CheckBox { Text = "Gộp tất cả vào 1 file PDF", Left = 420, Top = 8, Width = 274, Height = 20, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             chkMerged.CheckedChanged += (s, e) => UpdateAllPreviews();
             card2.Controls.Add(chkMerged);
@@ -159,14 +159,14 @@ namespace CADtools
             card2.Controls.Add(FieldLabel("Thư mục lưu PDF", 14, 31, 300));
             txtOutDir = new TextBox
             {
-                Left = 14, Top = 56, Width = 612, Height = 25,
+                Left = 14, Top = 62, Width = 612, Height = 25,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
                 Text = defaultDir ?? ""
             };
             txtOutDir.TextChanged += (s, e) => UpdateAllPreviews();
             card2.Controls.Add(txtOutDir);
-            btnBrowse = new RoundedButton { Text = "...", Left = 634, Top = 55, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnBrowse = new RoundedButton { Text = "...", Left = 634, Top = 61, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnBrowse);
             btnBrowse.Click += (s, e) =>
             {
@@ -177,25 +177,25 @@ namespace CADtools
             };
             card2.Controls.Add(btnBrowse);
 
-            var lblPaper = FieldLabel("Khổ giấy", 238, 88, 80); lblPaper.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblPaper);
-            cbPaper = new ComboBox { Left = 238, Top = 115, Width = 70, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblPaper = FieldLabel("Khổ giấy", 238, 94, 80); lblPaper.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblPaper);
+            cbPaper = new ComboBox { Left = 238, Top = 127, Width = 70, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             cbPaper.Items.AddRange(new object[] { "A0", "A1", "A2", "A3" });
             cbPaper.SelectedItem = "A3";
             card2.Controls.Add(cbPaper);
-            var lblStyle = FieldLabel("Nét in", 316, 88, 150); lblStyle.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblStyle);
-            cbStyle = new ComboBox { Left = 316, Top = 115, Width = 166, DropDownWidth = 280, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblStyle = FieldLabel("Nét in", 316, 94, 150); lblStyle.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblStyle);
+            cbStyle = new ComboBox { Left = 316, Top = 127, Width = 166, DropDownWidth = 280, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             LoadPlotStyles();
             card2.Controls.Add(cbStyle);
 
             // Hai cum in TACH RO: [Publish to PDF] | [Kho giay + Net in + In PDF tuy chon].
             // Hai nut in van NGANG NHAU: cung kich thuoc, cung style primary xanh la.
-            var sepPrint = new Panel { Left = 222, Top = 88, Width = 1, Height = 54, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var sepPrint = new Panel { Left = 222, Top = 94, Width = 1, Height = 60, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             card2.Controls.Add(sepPrint);
-            btnPrint = new RoundedButton { Text = "Publish to PDF", Left = 14, Top = 113, Width = 192, Height = 29 };
+            btnPrint = new RoundedButton { Text = "Publish to PDF", Left = 14, Top = 125, Width = 192, Height = 29 };
             StylePrimary(btnPrint);
             btnPrint.Click += (s, e) => { CommitAll(); Action = SsmAction.Print; DialogResult = DialogResult.OK; Close(); }; // MODELESS: DialogResult khong tu dong dong form, phai Close() thi lenh in moi chay
             card2.Controls.Add(btnPrint);
-            btnPrintOptions = new RoundedButton { Text = "In PDF tùy chọn", Left = 490, Top = 113, Width = 192, Height = 29, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnPrintOptions = new RoundedButton { Text = "In PDF tùy chọn", Left = 490, Top = 125, Width = 192, Height = 29, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StylePrimary(btnPrintOptions);
             btnPrintOptions.Click += (s, e) => { CommitAll(); Action = SsmAction.PrintWithOptions; DialogResult = DialogResult.OK; Close(); }; // MODELESS: nhu nut Publish to PDF
             card2.Controls.Add(btnPrintOptions);
@@ -204,7 +204,7 @@ namespace CADtools
             {
                 Text = "Publish to PDF: Xuất PDF theo định dạng sẵn của Sheetset; In PDF tùy chọn: Xuất PDF theo khổ giấy và nét in tùy chọn khác",
                 Left = 14,
-                Top = 148,
+                Top = 160,
                 Width = 668,
                 Height = 16,
                 Font = new Font("Segoe UI", 8.5f),
@@ -216,7 +216,7 @@ namespace CADtools
 
 
             // ===== Card 3: Danh sach sheet =====
-            var card3 = MakeCard(16, 186, 1428, 576, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
+            var card3 = MakeCard(16, 198, 1428, 576, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
             // Tick hien day du cot / bo tick = ban rut gon (an Rev, Rev Date, Issue Purpose, SHT, CONT).
             // Lua chon duoc nho qua cac lan chay SSP (%AppData%\CADtools\SSP_FullColumns.txt).
             chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 230, Top = 9, Width = 140, Height = 20, Checked = LoadFullColumnsPref() };
@@ -1265,7 +1265,7 @@ namespace CADtools
 
         private static Label FieldLabel(string text, int left, int top, int width)
         {
-            return new Label { Text = text, Left = left, Top = top, Width = width, Height = 15, Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = VcLabel };
+            return new Label { Text = text, Left = left, Top = top, AutoSize = true, Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = VcLabel };
         }
 
         private static void StylePrimary(Button b)
