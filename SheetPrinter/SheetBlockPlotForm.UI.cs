@@ -45,6 +45,10 @@ namespace CADtools
         private Label _printStatus;
         private ProgressBar _printProgress;
 
+        private CardPanel _card1;
+        private CardPanel _card2;
+        private Label _lblSort;
+        private Label _lblCorner;
         private Button _btnSelAll;
         private Button _btnSelNone;
         private Button _btnExport;
@@ -516,35 +520,37 @@ namespace CADtools
             top.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             var card1 = MakeCard("1. Khung tên & quét block");
+            _card1 = card1;
             card1.Margin = new Padding(0, 0, 4, 0);
             top.Controls.Add(card1, 0, 0);
 
             card1.Controls.Add(FieldLabel("Khung tên", 14, 32, 200));
-            _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 300; _txtBlockName.Height = 25;
+            _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 386; _txtBlockName.Height = 25;
             _txtBlockName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_txtBlockName);
             // Nhan hien ten layer cua line mau khi dang o che do LINE (che do Block thi de trong)
-            _lblLineLayer.Left = 322; _lblLineLayer.Top = 52; _lblLineLayer.Width = 260; _lblLineLayer.Height = 20;
+            _lblLineLayer.Left = 408; _lblLineLayer.Top = 52; _lblLineLayer.Width = 178; _lblLineLayer.Height = 20;
             _lblLineLayer.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             _lblLineLayer.Font = new System.Drawing.Font(_lblLineLayer.Font, System.Drawing.FontStyle.Bold);
             _lblLineLayer.ForeColor = VcPrimary;
             card1.Controls.Add(_lblLineLayer);
             // Hang nut theo thu tu thao tac: Chon khung -> Chon LINE -> Chon vung in -> Search
-            PlaceBtn(card1, _btnPickBlock, 14, 82, 110);
-            PlaceBtn(card1, _btnPickLine, 132, 82, 110);
-            PlaceBtn(card1, _btnFilterWindow, 250, 82, 120);
-            PlaceBtn(card1, _btnRefresh, 378, 82, 90);
-            card1.Controls.Add(FieldLabel("Sắp xếp", 14, 116, 240));
-            _cbSortOrder.Left = 14; _cbSortOrder.Top = 131; _cbSortOrder.Width = 240; _cbSortOrder.Height = 25;
+            PlaceBtn(card1, _btnPickBlock, 14, 82, 137);
+            PlaceBtn(card1, _btnPickLine, 159, 82, 137);
+            PlaceBtn(card1, _btnFilterWindow, 304, 82, 137);
+            PlaceBtn(card1, _btnRefresh, 449, 82, 137);
+            _lblSort = FieldLabel("Sắp xếp", 14, 116, 240); card1.Controls.Add(_lblSort);
+            _cbSortOrder.Left = 14; _cbSortOrder.Top = 131; _cbSortOrder.Width = 283; _cbSortOrder.Height = 25;
             _cbSortOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbSortOrder);
-            card1.Controls.Add(FieldLabel("Góc so sánh", 262, 116, 240));
-            _cbCompareCorner.Left = 262; _cbCompareCorner.Top = 131; _cbCompareCorner.Width = 240; _cbCompareCorner.Height = 25;
+            _lblCorner = FieldLabel("Góc so sánh", 305, 116, 240); card1.Controls.Add(_lblCorner);
+            _cbCompareCorner.Left = 305; _cbCompareCorner.Top = 131; _cbCompareCorner.Width = 283; _cbCompareCorner.Height = 25;
             _cbCompareCorner.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbCompareCorner);
             UpdateModeDisplay();
 
             var card2 = MakeCard("2. Xuất PDF");
+            _card2 = card2;
             card2.Margin = new Padding(4, 0, 0, 0);
             top.Controls.Add(card2, 1, 0);
 
@@ -557,11 +563,11 @@ namespace CADtools
             StyleSecondary(_btnBrowseOut);
             card2.Controls.Add(_btnBrowseOut);
             card2.Controls.Add(FieldLabel("Khổ giấy", 14, 77, 90));
-            _cbPaper.Left = 14; _cbPaper.Top = 92; _cbPaper.Width = 90; _cbPaper.Height = 25;
+            _cbPaper.Left = 14; _cbPaper.Top = 92; _cbPaper.Width = 150; _cbPaper.Height = 25;
             _cbPaper.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_cbPaper);
-            card2.Controls.Add(FieldLabel("Nét in", 112, 77, 240));
-            _cbStyle.Left = 112; _cbStyle.Top = 92; _cbStyle.Width = 240; _cbStyle.Height = 25;
+            card2.Controls.Add(FieldLabel("Nét in", 172, 77, 240));
+            _cbStyle.Left = 172; _cbStyle.Top = 92; _cbStyle.Width = 416; _cbStyle.Height = 25;
             _cbStyle.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             try { _cbStyle.DropDownWidth = 300; } catch { }
             card2.Controls.Add(_cbStyle);
@@ -629,6 +635,41 @@ namespace CADtools
             PutButton(footer, _btnClose, 5, 0, 96);
             root.Controls.Add(footer, 0, 3);
             Controls.Add(root);
+            _card1.Resize += (s, e) => LayoutSbpCards();
+            _card2.Resize += (s, e) => LayoutSbpCards();
+            LayoutSbpCards();
+        }
+
+        // PA4: control gian deu theo be ngang card khi form resize/maximize
+        private void LayoutSbpCards()
+        {
+            try
+            {
+                if (_card1 != null)
+                {
+                    int w = _card1.ClientSize.Width;
+                    if (w > 100)
+                    {
+                        _txtBlockName.Width = Math.Max(120, w - 216);
+                        int bw = Math.Max(80, (w - 52) / 4);
+                        _btnPickBlock.Left = 14; _btnPickBlock.Width = bw;
+                        _btnPickLine.Left = 14 + (bw + 8); _btnPickLine.Width = bw;
+                        _btnFilterWindow.Left = 14 + 2 * (bw + 8); _btnFilterWindow.Width = bw;
+                        _btnRefresh.Left = 14 + 3 * (bw + 8); _btnRefresh.Width = bw;
+                        int cw = Math.Max(120, (w - 36) / 2);
+                        _cbSortOrder.Width = cw;
+                        int left2 = 14 + cw + 8;
+                        if (_lblCorner != null) _lblCorner.Left = left2;
+                        _cbCompareCorner.Left = left2; _cbCompareCorner.Width = cw;
+                    }
+                }
+                if (_card2 != null)
+                {
+                    int w = _card2.ClientSize.Width;
+                    if (w > 100) _cbStyle.Width = Math.Max(120, w - 186);
+                }
+            }
+            catch { }
         }
 
         private static void Put(TableLayoutPanel panel, Control control, int column, int row)
