@@ -33,6 +33,7 @@ namespace CADtools
         private TextBox txtTemplate, txtOutDir;
         private FlowLayoutPanel pnlTokens;
         private CheckBox chkMerged;
+        private CheckBox chkFullColumns;
         private DataGridView dgv;
         private Button btnBrowse, btnPrint, btnPrintOptions, btnSave, btnExport, btnCancel, btnAll, btnNone, btnDelete, btnCopyPageSetup;
         private ComboBox cbPaper, cbStyle;
@@ -695,6 +696,13 @@ namespace CADtools
             btnCopyPageSetup.Click += (s, e) => CopyPageSetupFromCurrentRow();
             Controls.Add(btnCopyPageSetup);
 
+            // Tick hien day du cot / bo tick = ban rut gon (an Rev, Rev Date, Issue Purpose, SHT, CONT).
+            // Lua chon duoc nho qua cac lan chay SSP (%AppData%\CADtools\SSP_FullColumns.txt).
+            chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 1216, Top = btnTop + 5, Width = 124, Height = 24, Anchor = AnchorStyles.Bottom | AnchorStyles.Left, Checked = LoadFullColumnsPref() };
+            chkFullColumns.CheckedChanged += (s, e) => { ApplyColumnVisibility(); SaveFullColumnsPref(chkFullColumns.Checked); };
+            Controls.Add(chkFullColumns);
+            ApplyColumnVisibility();
+
             AcceptButton = btnPrint; CancelButton = btnCancel;
 
             UpdateAllPreviews();
@@ -811,6 +819,51 @@ namespace CADtools
             if (t.Length > 0) return t;
             if (n.Length > 0) return n;
             return "(không tên)";
+        }
+
+        // Ban rut gon: an cac cot Rev, Rev Date, Issue Purpose, SHT, CONT de nhuong cho cho Sheet Title/Layout.
+        // Cot an van giu gia tri (CommitAll/Luu Sheet Set khong doi), chi khong hien thi.
+        private void ApplyColumnVisibility()
+        {
+            try
+            {
+                bool full = chkFullColumns == null || chkFullColumns.Checked;
+                string[] compactCols = { "Rev", "RevDate", "Purpose", "cust::SHT", "cust::CONT" };
+                foreach (string name in compactCols)
+                {
+                    if (dgv.Columns.Contains(name)) dgv.Columns[name].Visible = full;
+                }
+            }
+            catch { }
+        }
+
+        private static string FullColumnsPrefPath()
+        {
+            try { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CADtools", "SSP_FullColumns.txt"); }
+            catch { return null; }
+        }
+
+        private static bool LoadFullColumnsPref()
+        {
+            try
+            {
+                string p = FullColumnsPrefPath();
+                if (string.IsNullOrWhiteSpace(p) || !File.Exists(p)) return true;
+                return File.ReadAllText(p).Trim() != "0";
+            }
+            catch { return true; }
+        }
+
+        private static void SaveFullColumnsPref(bool full)
+        {
+            try
+            {
+                string p = FullColumnsPrefPath();
+                if (string.IsNullOrWhiteSpace(p)) return;
+                Directory.CreateDirectory(Path.GetDirectoryName(p));
+                File.WriteAllText(p, full ? "1" : "0");
+            }
+            catch { }
         }
 
         private void LoadPlotStyles()
