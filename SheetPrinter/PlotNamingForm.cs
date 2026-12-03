@@ -219,11 +219,11 @@ namespace CADtools
             var card3 = MakeCard(16, 198, 1428, 576, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
             // Tick hien day du cot / bo tick = ban rut gon (an Rev, Rev Date, Issue Purpose, SHT, CONT).
             // Lua chon duoc nho qua cac lan chay SSP (%AppData%\CADtools\SSP_FullColumns.txt).
-            chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 230, Top = 9, Width = 140, Height = 20, Checked = LoadFullColumnsPref() };
+            chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 230, Top = 9, AutoSize = true, Checked = LoadFullColumnsPref() };
             chkFullColumns.CheckedChanged += (s, e) => { ApplyColumnVisibility(); SaveFullColumnsPref(chkFullColumns.Checked); };
             card3.Controls.Add(chkFullColumns);
             // Tick thu gon toan bo subset (tick = thu gon het, bo tick = bung het), nhu tick Hien day du cot.
-            chkCollapseSubsets = new CheckBox { Text = "Thu gọn tất cả subset", Left = 378, Top = 9, Width = 180, Height = 20 };
+            chkCollapseSubsets = new CheckBox { Text = "Thu gọn tất cả subset", Left = chkFullColumns.Right + 8, Top = 9, AutoSize = true };
             chkCollapseSubsets.CheckedChanged += (s, e) => { if (!_syncingSubsetToggle) ToggleAllSubsets(chkCollapseSubsets.Checked); };
             card3.Controls.Add(chkCollapseSubsets);
             SyncSubsetToggle();
@@ -735,6 +735,8 @@ namespace CADtools
                 card1.Width = w1;
                 card2.Left = 16 + w1 + 8;
                 card2.Width = 708 + (extra - extra / 2);
+                if (chkFullColumns != null && chkCollapseSubsets != null)
+                    chkCollapseSubsets.Left = chkFullColumns.Right + 8;
             }
             catch { }
         }
