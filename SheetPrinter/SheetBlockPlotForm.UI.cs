@@ -522,7 +522,6 @@ namespace CADtools
             var card1 = MakeCard("1. Khung tên & quét block");
             _card1 = card1;
             card1.Margin = new Padding(0, 0, 4, 0);
-            top.Controls.Add(card1, 0, 0);
 
             card1.Controls.Add(FieldLabel("Khung tên", 14, 32, 200));
             _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 386; _txtBlockName.Height = 25;
@@ -530,7 +529,7 @@ namespace CADtools
             card1.Controls.Add(_txtBlockName);
             // Nhan hien ten layer cua line mau khi dang o che do LINE (che do Block thi de trong)
             _lblLineLayer.Left = 408; _lblLineLayer.Top = 52; _lblLineLayer.Width = 178; _lblLineLayer.Height = 20;
-            _lblLineLayer.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            _lblLineLayer.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             _lblLineLayer.Font = new System.Drawing.Font(_lblLineLayer.Font, System.Drawing.FontStyle.Bold);
             _lblLineLayer.ForeColor = VcPrimary;
             card1.Controls.Add(_lblLineLayer);
@@ -548,19 +547,19 @@ namespace CADtools
             _cbCompareCorner.Left = 305; _cbCompareCorner.Top = 131; _cbCompareCorner.Width = 283; _cbCompareCorner.Height = 25;
             _cbCompareCorner.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbCompareCorner);
+            top.Controls.Add(card1, 0, 0);
             UpdateModeDisplay();
 
             var card2 = MakeCard("2. Xuất PDF");
             _card2 = card2;
             card2.Margin = new Padding(4, 0, 0, 0);
-            top.Controls.Add(card2, 1, 0);
 
             card2.Controls.Add(FieldLabel("Thư mục PDF", 14, 32, 300));
             _txtOutDir.Left = 14; _txtOutDir.Top = 48; _txtOutDir.Width = 516; _txtOutDir.Height = 25;
-            _txtOutDir.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            _txtOutDir.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_txtOutDir);
             _btnBrowseOut.Left = 538; _btnBrowseOut.Top = 47; _btnBrowseOut.Width = 48; _btnBrowseOut.Height = 27;
-            _btnBrowseOut.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            _btnBrowseOut.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             StyleSecondary(_btnBrowseOut);
             card2.Controls.Add(_btnBrowseOut);
             card2.Controls.Add(FieldLabel("Khổ giấy", 14, 77, 90));
@@ -575,13 +574,14 @@ namespace CADtools
             _chkCombinePdf.Left = 14; _chkCombinePdf.Top = 126; _chkCombinePdf.AutoSize = true;
             card2.Controls.Add(_chkCombinePdf);
             _txtCombinedPdfName.Left = 170; _txtCombinedPdfName.Top = 124; _txtCombinedPdfName.Width = 260; _txtCombinedPdfName.Height = 25;
-            _txtCombinedPdfName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            _txtCombinedPdfName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_txtCombinedPdfName);
             // Nut In PDF nam trong Card2, cung hang voi o ten file gop (ben phai)
             _btnPrint.Left = 438; _btnPrint.Top = 122; _btnPrint.Width = 150; _btnPrint.Height = 29;
-            _btnPrint.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            _btnPrint.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             StylePrimary(_btnPrint);
             card2.Controls.Add(_btnPrint);
+            top.Controls.Add(card2, 1, 0);
             root.Controls.Add(top, 0, 0);
 
             // Card3: Danh sach block
@@ -660,6 +660,7 @@ namespace CADtools
                         _btnPickLine.Left = 14 + (bw + 8); _btnPickLine.Width = bw;
                         _btnFilterWindow.Left = 14 + 2 * (bw + 8); _btnFilterWindow.Width = bw;
                         _btnRefresh.Left = 14 + 3 * (bw + 8); _btnRefresh.Width = bw;
+                        _lblLineLayer.Left = Math.Max(330, w - 194); _lblLineLayer.Width = 178;
                         int cw = Math.Max(120, (w - 36) / 2);
                         _cbSortOrder.Width = cw;
                         int left2 = 14 + cw + 8;
@@ -670,7 +671,14 @@ namespace CADtools
                 if (_card2 != null)
                 {
                     int w = _card2.ClientSize.Width;
-                    if (w > 100) _cbStyle.Width = Math.Max(120, w - 186);
+                    if (w > 100)
+                    {
+                        _cbStyle.Width = Math.Max(120, w - 186);
+                        _txtOutDir.Width = Math.Max(120, w - 86);
+                        _btnBrowseOut.Left = Math.Max(140, w - 64);
+                        _txtCombinedPdfName.Width = Math.Max(80, w - 342);
+                        _btnPrint.Left = Math.Max(180, w - 164);
+                    }
                 }
             }
             catch { }
