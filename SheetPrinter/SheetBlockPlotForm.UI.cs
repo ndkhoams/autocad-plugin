@@ -238,18 +238,18 @@ namespace CADtools
             ClientSize = new Size(1240, 760);
             MinimumSize = new Size(940, 620);
             Font = new System.Drawing.Font("Segoe UI", 9.5f);
-            BackColor = Color.FromArgb(246, 248, 250);
+            BackColor = Color.FromArgb(250, 250, 250);
 
             int y = 10;
             Controls.Add(new Label { Left = 10, Top = y + 4, Width = 140, Height = 24, Text = "Block Khung Tên:", TextAlign = ContentAlignment.MiddleLeft });
             _txtBlockName = new TextBox { Left = 150, Top = y, Width = 150, Height = 28, Text = "KHUNG" };
             Controls.Add(_txtBlockName);
 
-            _btnPickBlock = new Button { Left = 302, Top = y, Width = 150, Height = 28, Text = "Chọn khung" };
+            _btnPickBlock = new RoundedButton { Left = 302, Top = y, Width = 150, Height = 28, Text = "Chọn khung" };
             _btnPickBlock.Click += (s, e) => PickBlockName();
             Controls.Add(_btnPickBlock);
 
-            _btnPickLine = new Button { Left = 460, Top = y, Width = 150, Height = 28, Text = "Chọn LINE" };
+            _btnPickLine = new RoundedButton { Left = 460, Top = y, Width = 150, Height = 28, Text = "Chọn LINE" };
             _btnPickLine.Click += (s, e) => PickLineLayer();
             Controls.Add(_btnPickLine);
 
@@ -257,11 +257,11 @@ namespace CADtools
             _lblLineLayer = new Label { Left = 880, Top = y + 4, Width = 330, Height = 24, Text = "" };
             Controls.Add(_lblLineLayer);
 
-            _btnFilterWindow = new Button { Left = 618, Top = y, Width = 150, Height = 28, Text = "Chọn vùng in" };
+            _btnFilterWindow = new RoundedButton { Left = 618, Top = y, Width = 150, Height = 28, Text = "Chọn vùng in" };
             _btnFilterWindow.Click += (s, e) => FilterByWindow();
             Controls.Add(_btnFilterWindow);
 
-            _btnRefresh = new Button { Left = 776, Top = y, Width = 90, Height = 28, Text = "Search" };
+            _btnRefresh = new RoundedButton { Left = 776, Top = y, Width = 90, Height = 28, Text = "Search" };
             _btnRefresh.Click += (s, e) => RefreshList();
             Controls.Add(_btnRefresh);
 
@@ -310,7 +310,7 @@ namespace CADtools
                 Enabled = false
             };
             _chkCombinePdf.CheckedChanged += (s, e) => _txtCombinedPdfName.Enabled = _chkCombinePdf.Checked;
-            _btnBrowseOut = new Button { Left = 830, Top = y, Width = 40, Height = 28, Text = "..." };
+            _btnBrowseOut = new RoundedButton { Left = 830, Top = y, Width = 40, Height = 28, Text = "..." };
             _btnBrowseOut.Click += (s, e) =>
             {
                 // Hộp chọn thư mục thật (FolderPicker): mở tới đâu bấm nút chọn
@@ -459,15 +459,15 @@ namespace CADtools
             Controls.Add(_grid);
 
             // Nút chọn/bỏ chọn tất cả + xuất excel (CSV)
-            _btnSelAll = new Button { Left = 10, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Chọn tất cả", Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
+            _btnSelAll = new RoundedButton { Left = 10, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Chọn tất cả", Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
             _btnSelAll.Click += (s, e) => SetAllSelection(true);
             Controls.Add(_btnSelAll);
 
-            _btnSelNone = new Button { Left = 125, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Bỏ chọn", Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
+            _btnSelNone = new RoundedButton { Left = 125, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Bỏ chọn", Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
             _btnSelNone.Click += (s, e) => SetAllSelection(false);
             Controls.Add(_btnSelNone);
 
-            _btnExport = new Button { Left = 240, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Xuất Excel", Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
+            _btnExport = new RoundedButton { Left = 240, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Xuất Excel", Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
             _btnExport.Click += (s, e) => ExportCsv();
             Controls.Add(_btnExport);
 
@@ -477,11 +477,11 @@ namespace CADtools
             _printStatus = new Label { Text = "Sẵn sàng", Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
             _printProgress = new ProgressBar { Dock = DockStyle.Fill, Minimum = 0, Maximum = 100, Value = 0, Style = ProgressBarStyle.Continuous };
 
-            _btnPrint = new Button { Left = ClientSize.Width - 240, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "In PDF", Anchor = AnchorStyles.Right | AnchorStyles.Bottom };
+            _btnPrint = new RoundedButton { Left = ClientSize.Width - 240, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "In PDF", Anchor = AnchorStyles.Right | AnchorStyles.Bottom };
             _btnPrint.Click += (s, e) => PrintSelected();
             Controls.Add(_btnPrint);
 
-            _btnClose = new Button { Left = ClientSize.Width - 120, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Đóng", Anchor = AnchorStyles.Right | AnchorStyles.Bottom };
+            _btnClose = new RoundedButton { Left = ClientSize.Width - 120, Top = ClientSize.Height - 44, Width = 110, Height = 32, Text = "Đóng", Anchor = AnchorStyles.Right | AnchorStyles.Bottom };
             _btnClose.Click += (s, e) => { try { this.Close(); } catch { } }; // modeless: DialogResult khong tu dong dong form
             Controls.Add(_btnClose);
             CancelButton = _btnClose;
@@ -499,102 +499,102 @@ namespace CADtools
             var root = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
-                Padding = new Padding(14, 4, 14, 0),
+                Padding = new Padding(14, 8, 14, 4),
                 ColumnCount = 1,
                 RowCount = 4,
                 BackColor = BackColor
             };
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 146));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 178));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
 
-            var setup = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 7, RowCount = 3, Padding = new Padding(0, 2, 0, 0) };
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120));
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55));
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 116));
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 122));
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 122));
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 94));
-            setup.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45));
-            setup.RowStyles.Add(new RowStyle(SizeType.Absolute, 68)); // hàng 1 cao gấp đôi: 2 dòng (Sắp xếp + Góc so sánh)
-            setup.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            setup.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            AddSetupLabel(setup, "Khung tên", 0, 0);
-            Put(setup, _txtBlockName, 1, 0);
-            // Hàng 1 theo thứ tự thao tác: Chọn khung -> Chọn LINE -> Chọn vùng in -> Search.
-            PutButton(setup, _btnPickBlock, 2, 0, 108);
-            PutButton(setup, _btnPickLine, 3, 0, 114);
-            PutButton(setup, _btnFilterWindow, 4, 0, 114);
-            PutButton(setup, _btnRefresh, 5, 0, 86);
-            // Ô phải hàng 1: dropdown chọn thứ tự sắp xếp + nhãn layer LINE (chế độ LINE mới hiện).
-            _lblLineLayer.Dock = DockStyle.Fill;
-            _lblLineLayer.TextAlign = ContentAlignment.MiddleLeft;
-            _lblLineLayer.Margin = new Padding(4, 1, 0, 1);
-            _lblLineLayer.Font = new System.Drawing.Font(_lblLineLayer.Font, System.Drawing.FontStyle.Bold);
-            var sortCell = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 2, Margin = new Padding(0) };
-            sortCell.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96));
-            sortCell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62));
-            sortCell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
-            sortCell.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            sortCell.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-            sortCell.Controls.Add(new Label { Text = "Sắp xếp:", TextAlign = ContentAlignment.MiddleLeft, Dock = DockStyle.Fill, Margin = new Padding(4, 1, 0, 1) }, 0, 0);
-            _cbSortOrder.Dock = DockStyle.Fill;
-            _cbSortOrder.Margin = new Padding(0, 1, 7, 1);
-            sortCell.Controls.Add(_cbSortOrder, 1, 0);
-            sortCell.Controls.Add(_lblLineLayer, 2, 0);
-            sortCell.Controls.Add(new Label { Text = "Góc so sánh:", TextAlign = ContentAlignment.MiddleLeft, Dock = DockStyle.Fill, Margin = new Padding(4, 1, 0, 1) }, 0, 1);
-            _cbCompareCorner.Dock = DockStyle.Fill;
-            _cbCompareCorner.Margin = new Padding(0, 1, 7, 1);
-            sortCell.Controls.Add(_cbCompareCorner, 1, 1);
-            setup.Controls.Add(sortCell, 6, 0);
-            UpdateModeDisplay();
-            AddSetupLabel(setup, "Thư mục PDF", 0, 1);
-            Put(setup, _txtOutDir, 1, 1);
-            var browseCell = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 1, 7, 1) };
-            _btnBrowseOut.Dock = DockStyle.None;
-            _btnBrowseOut.Width = 40;
-            _btnBrowseOut.Height = 28;
-            _btnBrowseOut.Left = 0;
-            _btnBrowseOut.Top = 1;
-            browseCell.Controls.Add(_btnBrowseOut);
-            setup.Controls.Add(browseCell, 2, 1);
-            // Khổ giấy chuyển xuống hàng 2, cùng hàng với Nét in.
-            AddSetupLabel(setup, "Khổ giấy", 3, 1);
-            Put(setup, _cbPaper, 4, 1);
-            AddSetupLabel(setup, "Nét in", 5, 1);
-            Put(setup, _cbStyle, 6, 1);
-            // Ô Nét in ở hàng 2 hẹp hơn trước -> nới danh sách thả xuống cho dễ đọc tên CTB/STB.
-            try { _cbStyle.DropDownWidth = 300; } catch { }
-            var combineRow = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 1, 7, 1) };
-            _chkCombinePdf.Dock = DockStyle.None;
-            _chkCombinePdf.Location = new Point(0, 5);
-            combineRow.Controls.Add(_chkCombinePdf);
-            _txtCombinedPdfName.Dock = DockStyle.None;
-            _txtCombinedPdfName.Left = 190;
-            _txtCombinedPdfName.Top = 3;
-            _txtCombinedPdfName.Height = 26;
-            _txtCombinedPdfName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            combineRow.Controls.Add(_txtCombinedPdfName);
-            combineRow.Resize += (s, e) => _txtCombinedPdfName.Width = Math.Max(100, combineRow.ClientSize.Width - _txtCombinedPdfName.Left);
-            setup.Controls.Add(combineRow, 0, 2);
-            setup.SetColumnSpan(combineRow, 7);
-            root.Controls.Add(setup, 0, 0);
+            // Hang tren: 2 card ngang nhau (1. Khung ten & quet block / 2. Xuat PDF), kieu VietconSoft nhu SSP
+            var top = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new Padding(0), Padding = new Padding(0) };
+            top.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            top.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            top.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
+            var card1 = MakeCard("1. Khung tên & quét block");
+            card1.Margin = new Padding(0, 0, 4, 0);
+            top.Controls.Add(card1, 0, 0);
+
+            card1.Controls.Add(FieldLabel("Khung tên", 14, 32, 200));
+            _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 300; _txtBlockName.Height = 25;
+            _txtBlockName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            card1.Controls.Add(_txtBlockName);
+            // Nhan hien ten layer cua line mau khi dang o che do LINE (che do Block thi de trong)
+            _lblLineLayer.Left = 322; _lblLineLayer.Top = 52; _lblLineLayer.Width = 260; _lblLineLayer.Height = 20;
+            _lblLineLayer.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            _lblLineLayer.Font = new System.Drawing.Font(_lblLineLayer.Font, System.Drawing.FontStyle.Bold);
+            _lblLineLayer.ForeColor = VcPrimary;
+            card1.Controls.Add(_lblLineLayer);
+            // Hang nut theo thu tu thao tac: Chon khung -> Chon LINE -> Chon vung in -> Search
+            PlaceBtn(card1, _btnPickBlock, 14, 82, 110);
+            PlaceBtn(card1, _btnPickLine, 132, 82, 110);
+            PlaceBtn(card1, _btnFilterWindow, 250, 82, 120);
+            PlaceBtn(card1, _btnRefresh, 378, 82, 90);
+            card1.Controls.Add(FieldLabel("Sắp xếp", 14, 116, 240));
+            _cbSortOrder.Left = 14; _cbSortOrder.Top = 131; _cbSortOrder.Width = 240; _cbSortOrder.Height = 25;
+            _cbSortOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            card1.Controls.Add(_cbSortOrder);
+            card1.Controls.Add(FieldLabel("Góc so sánh", 262, 116, 240));
+            _cbCompareCorner.Left = 262; _cbCompareCorner.Top = 131; _cbCompareCorner.Width = 240; _cbCompareCorner.Height = 25;
+            _cbCompareCorner.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            card1.Controls.Add(_cbCompareCorner);
+            UpdateModeDisplay();
+
+            var card2 = MakeCard("2. Xuất PDF");
+            card2.Margin = new Padding(4, 0, 0, 0);
+            top.Controls.Add(card2, 1, 0);
+
+            card2.Controls.Add(FieldLabel("Thư mục PDF", 14, 32, 300));
+            _txtOutDir.Left = 14; _txtOutDir.Top = 48; _txtOutDir.Width = 516; _txtOutDir.Height = 25;
+            _txtOutDir.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            card2.Controls.Add(_txtOutDir);
+            _btnBrowseOut.Left = 538; _btnBrowseOut.Top = 47; _btnBrowseOut.Width = 48; _btnBrowseOut.Height = 27;
+            _btnBrowseOut.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            StyleSecondary(_btnBrowseOut);
+            card2.Controls.Add(_btnBrowseOut);
+            card2.Controls.Add(FieldLabel("Khổ giấy", 14, 77, 90));
+            _cbPaper.Left = 14; _cbPaper.Top = 92; _cbPaper.Width = 90; _cbPaper.Height = 25;
+            _cbPaper.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            card2.Controls.Add(_cbPaper);
+            card2.Controls.Add(FieldLabel("Nét in", 112, 77, 240));
+            _cbStyle.Left = 112; _cbStyle.Top = 92; _cbStyle.Width = 240; _cbStyle.Height = 25;
+            _cbStyle.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            try { _cbStyle.DropDownWidth = 300; } catch { }
+            card2.Controls.Add(_cbStyle);
+            _chkCombinePdf.Left = 14; _chkCombinePdf.Top = 126; _chkCombinePdf.AutoSize = true;
+            card2.Controls.Add(_chkCombinePdf);
+            _txtCombinedPdfName.Left = 170; _txtCombinedPdfName.Top = 124; _txtCombinedPdfName.Width = 416; _txtCombinedPdfName.Height = 25;
+            _txtCombinedPdfName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            card2.Controls.Add(_txtCombinedPdfName);
+            root.Controls.Add(top, 0, 0);
+
+            // Card3: Danh sach block
+            var card3 = MakeCard("3. Danh sách block");
             _grid.Dock = DockStyle.Fill;
+            _grid.Margin = new Padding(14, 42, 14, 12);
             _grid.BackgroundColor = Color.White;
-            _grid.BorderStyle = BorderStyle.FixedSingle;
+            _grid.BorderStyle = BorderStyle.None;
             _grid.CellBorderStyle = DataGridViewCellBorderStyle.Single;
-            _grid.GridColor = Color.FromArgb(224, 228, 232);
+            _grid.GridColor = VcBorder;
             _grid.ColumnHeadersHeight = 36;
             _grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
             {
-                BackColor = Color.FromArgb(232, 237, 241),
-                ForeColor = Color.FromArgb(35, 46, 56),
+                BackColor = Color.FromArgb(249, 250, 251),
+                ForeColor = Color.FromArgb(55, 65, 81),
                 Font = new System.Drawing.Font(Font, FontStyle.Bold),
-                Alignment = DataGridViewContentAlignment.MiddleLeft
+                Alignment = DataGridViewContentAlignment.MiddleLeft,
+                SelectionBackColor = Color.FromArgb(249, 250, 251),
+                SelectionForeColor = Color.FromArgb(55, 65, 81)
             };
-            root.Controls.Add(_grid, 0, 1);
+            _grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 238, 227);
+            _grid.DefaultCellStyle.SelectionForeColor = VcText;
+            _grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(252, 252, 253);
+            card3.Controls.Add(_grid);
+            root.Controls.Add(card3, 0, 1);
 
             var progressRow = new TableLayoutPanel
             {
@@ -617,6 +617,8 @@ namespace CADtools
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 108));
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 108));
+            StyleSecondary(_btnSelAll); StyleSecondary(_btnSelNone); StyleSecondary(_btnExport); StyleSecondary(_btnClose);
+            StylePrimary(_btnPrint);
             PutButton(footer, _btnSelAll, 0, 0, 96);
             PutButton(footer, _btnSelNone, 1, 0, 96);
             PutButton(footer, _btnExport, 2, 0, 96);
@@ -945,7 +947,8 @@ namespace CADtools
                     hrow.Tag = "HM:" + hm;
                     try
                     {
-                        hrow.DefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
+                        hrow.DefaultCellStyle.BackColor = Color.FromArgb(234, 244, 238);
+                        hrow.DefaultCellStyle.ForeColor = Color.FromArgb(20, 83, 45);
                         hrow.DefaultCellStyle.Font = new System.Drawing.Font(_grid.Font, FontStyle.Bold);
                         hrow.Cells["Stt"].Value = "-";
                         hrow.Cells["Sel"].Value = false;
@@ -1484,6 +1487,173 @@ namespace CADtools
             _grid.Rows.Clear();
             UpdateSelectionInfo();
             try { _printStatus.Text = status ?? ""; } catch { }
+        }
+
+        // ===== Giao dien VietconSoft (VC1) - dong bo voi SSP (PlotNamingForm) =====
+        private static readonly Color VcPrimary = Color.FromArgb(33, 115, 70);
+        private static readonly Color VcBorder = Color.FromArgb(229, 231, 235);
+        private static readonly Color VcText = Color.FromArgb(17, 24, 39);
+        private static readonly Color VcLabel = Color.FromArgb(31, 41, 55);
+        private static readonly Color VcMuted = Color.FromArgb(107, 114, 128);
+
+        private CardPanel MakeCard(string caption)
+        {
+            var card = new CardPanel { Dock = DockStyle.Fill, Size = new Size(602, 178) };
+            var cap = new Label { Text = caption, Left = 14, Top = 6, AutoSize = true, UseMnemonic = false, Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = VcText };
+            card.Controls.Add(cap);
+            var div = new Panel { Dock = DockStyle.Top, Height = 1, Margin = new Padding(14, 27, 14, 0), BackColor = VcBorder };
+            card.Controls.Add(div);
+            return card;
+        }
+
+        private static Label FieldLabel(string text, int left, int top, int width)
+        {
+            return new Label { Text = text, Left = left, Top = top, Width = width, Height = 15, Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = VcLabel };
+        }
+
+        private static void StylePrimary(Button b)
+        {
+            b.BackColor = VcPrimary;
+            b.ForeColor = Color.White;
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 0;
+            b.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+            b.UseVisualStyleBackColor = false;
+        }
+
+        private static void StyleSecondary(Button b)
+        {
+            b.BackColor = Color.White;
+            b.ForeColor = VcPrimary;
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderColor = VcPrimary;
+            b.FlatAppearance.BorderSize = 1;
+            b.UseVisualStyleBackColor = false;
+        }
+
+        private void PlaceBtn(Control parent, Button b, int left, int top, int width)
+        {
+            b.Left = left; b.Top = top; b.Width = width; b.Height = 28;
+            b.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            StyleSecondary(b);
+            parent.Controls.Add(b);
+        }
+
+        private class CardPanel : Panel
+        {
+            public CardPanel() { DoubleBuffered = true; BackColor = Color.White; }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (var path = RoundedRect(new Rectangle(0, 0, Width - 1, Height - 1), 10))
+                using (var pen = new Pen(Color.FromArgb(229, 231, 235)))
+                    e.Graphics.DrawPath(pen, path);
+            }
+
+            protected override void OnResize(EventArgs e)
+            {
+                base.OnResize(e);
+                using (var path = RoundedRect(new Rectangle(0, 0, Width, Height), 10))
+                {
+                    var old = Region;
+                    Region = new Region(path);
+                    if (old != null) old.Dispose();
+                }
+            }
+
+            private static System.Drawing.Drawing2D.GraphicsPath RoundedRect(Rectangle r, int rad)
+            {
+                var p = new System.Drawing.Drawing2D.GraphicsPath();
+                int d = rad * 2;
+                p.AddArc(r.X, r.Y, d, d, 180, 90);
+                p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+                p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+                p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+                p.CloseFigure();
+                return p;
+            }
+        }
+
+        // Nut bo goc (Button WinForms mac dinh vuong) - tu ve nen/vien/chu, hover/nhan doi mau nhe
+        private class RoundedButton : Button
+        {
+            private bool _hover, _pressed;
+            public int Radius { get; set; } = 6;
+
+            public RoundedButton()
+            {
+                FlatStyle = FlatStyle.Flat;
+                FlatAppearance.BorderSize = 0;
+                DoubleBuffered = true;
+            }
+
+            protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _hover = true; Invalidate(); }
+            protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); _hover = false; _pressed = false; Invalidate(); }
+            protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); _pressed = true; Invalidate(); }
+            protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _pressed = false; Invalidate(); }
+            protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); Invalidate(); }
+
+            protected override void OnResize(EventArgs e)
+            {
+                base.OnResize(e);
+                using (var path = RoundedRect(new Rectangle(0, 0, Width, Height), Radius))
+                {
+                    var old = Region;
+                    Region = new Region(path);
+                    if (old != null) old.Dispose();
+                }
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                Color bg = BackColor;
+                Color border = FlatAppearance.BorderColor;
+                if (!Enabled) bg = Color.FromArgb(241, 242, 244);
+                else if (_pressed) bg = Shade(bg, 0.88f);
+                else if (_hover) bg = HoverShade(bg);
+                using (var path = RoundedRect(new Rectangle(0, 0, Width - 1, Height - 1), Radius))
+                using (var brush = new SolidBrush(bg))
+                using (var pen = new Pen(border))
+                {
+                    g.FillPath(brush, path);
+                    if (border != Color.Empty) g.DrawPath(pen, path);
+                }
+                TextRenderer.DrawText(g, Text, Font, ClientRectangle,
+                    Enabled ? ForeColor : Color.FromArgb(156, 163, 175),
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                if (Focused) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(ClientRectangle, -4, -4));
+            }
+
+            private static Color HoverShade(Color c)
+            {
+                // Nut trang (phu) -> xanh la rat nhat; nut mau (primary) -> dam hon 8%
+                if (c.R > 240 && c.G > 240 && c.B > 240) return Color.FromArgb(234, 244, 238);
+                return Shade(c, 0.92f);
+            }
+
+            private static Color Shade(Color c, float f)
+            {
+                return Color.FromArgb(
+                    Math.Min(255, (int)(c.R * f)),
+                    Math.Min(255, (int)(c.G * f)),
+                    Math.Min(255, (int)(c.B * f)));
+            }
+
+            private static System.Drawing.Drawing2D.GraphicsPath RoundedRect(Rectangle r, int rad)
+            {
+                var p = new System.Drawing.Drawing2D.GraphicsPath();
+                int d = rad * 2;
+                p.AddArc(r.X, r.Y, d, d, 180, 90);
+                p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+                p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+                p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+                p.CloseFigure();
+                return p;
+            }
         }
     }
 }
