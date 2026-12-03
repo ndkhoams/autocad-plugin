@@ -37,6 +37,7 @@ namespace CADtools
         private ComboBox _cbStyle;
         private ComboBox _cbSortOrder;
         private ComboBox _cbCompareCorner;
+        private ComboBox _cbFunction;
         // Fit luôn bật -> bỏ checkbox khỏi UI
         private DataGridView _grid;
         private Button _btnPrint;
@@ -533,9 +534,17 @@ namespace CADtools
             _lblLineLayer.Font = new System.Drawing.Font(_lblLineLayer.Font, System.Drawing.FontStyle.Bold);
             _lblLineLayer.ForeColor = VcPrimary;
             card1.Controls.Add(_lblLineLayer);
-            // Hang nut theo thu tu thao tac: Chon khung -> Chon LINE -> Chon vung in -> Search
-            PlaceBtn(card1, _btnPickBlock, 14, 82, 137);
-            PlaceBtn(card1, _btnPickLine, 159, 82, 137);
+            // Dropdown chon chuc nang thay 2 nut Chon khung / Chon LINE: chon muc nao chay chuc nang do
+            _cbFunction = new ComboBox { Left = 14, Top = 82, Width = 282, Height = 28, DropDownStyle = ComboBoxStyle.DropDownList };
+            _cbFunction.Items.AddRange(new object[] { "Chọn khung", "Chọn LINE" });
+            _cbFunction.SelectedIndex = string.IsNullOrWhiteSpace(_lineLayer) ? 0 : 1;
+            _cbFunction.SelectionChangeCommitted += (s, e) =>
+            {
+                if (_cbFunction.SelectedIndex == 0) PickBlockName(); else PickLineLayer();
+                UpdateModeDisplay(); // dong bo dropdown theo che do thuc (phong khi huy pick bang ESC)
+            };
+            _cbFunction.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            card1.Controls.Add(_cbFunction);
             PlaceBtn(card1, _btnFilterWindow, 304, 82, 137);
             PlaceBtn(card1, _btnRefresh, 449, 82, 137);
             StylePrimary(_btnRefresh); // Search mau xanh primary cho noi bat nhu nut In PDF
@@ -656,8 +665,7 @@ namespace CADtools
                     {
                         _txtBlockName.Width = Math.Max(120, w - 216);
                         int bw = Math.Max(80, (w - 52) / 4);
-                        _btnPickBlock.Left = 14; _btnPickBlock.Width = bw;
-                        _btnPickLine.Left = 14 + (bw + 8); _btnPickLine.Width = bw;
+                        if (_cbFunction != null) { _cbFunction.Left = 14; _cbFunction.Width = 2 * bw + 8; }
                         _btnFilterWindow.Left = 14 + 2 * (bw + 8); _btnFilterWindow.Width = bw;
                         _btnRefresh.Left = 14 + 3 * (bw + 8); _btnRefresh.Width = bw;
                         _lblLineLayer.Left = Math.Max(330, w - 194); _lblLineLayer.Width = 178;
@@ -1419,6 +1427,8 @@ namespace CADtools
                     _lblLineLayer.Text = string.IsNullOrWhiteSpace(_lineLayer)
                         ? ""
                         : "Layer line: " + _lineLayer;
+                if (_cbFunction != null)
+                    _cbFunction.SelectedIndex = string.IsNullOrWhiteSpace(_lineLayer) ? 0 : 1;
             }
             catch { }
         }
