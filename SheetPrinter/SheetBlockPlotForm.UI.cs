@@ -511,7 +511,7 @@ namespace CADtools
                 RowCount = 4,
                 BackColor = BackColor
             };
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 178));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 188));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
@@ -526,14 +526,14 @@ namespace CADtools
             _card1 = card1;
             card1.Margin = new Padding(0, 0, 4, 0);
 
-            card1.Controls.Add(FieldLabel("Khung tên", 14, 30, 200));
-            _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 574; _txtBlockName.Height = 25;
+            card1.Controls.Add(FieldLabel("Khung tên", 14, 31, 200));
+            _txtBlockName.Left = 14; _txtBlockName.Top = 56; _txtBlockName.Width = 574; _txtBlockName.Height = 25;
             _txtBlockName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_txtBlockName);
             // Go tay ten khung o che do Block thi ghi nho de khoi phuc sau khi thoat che do LINE
             _txtBlockName.TextChanged += (s, e) => { if (string.IsNullOrWhiteSpace(_lineLayer)) _blockName = _txtBlockName.Text; };
             // Dropdown chon chuc nang thay 2 nut Chon khung / Chon LINE: chon muc nao chay chuc nang do
-            _cbFunction = new ComboBox { Left = 14, Top = 82, Width = 137, Height = 28, DropDownStyle = ComboBoxStyle.DropDownList };
+            _cbFunction = new ComboBox { Left = 14, Top = 87, Width = 137, Height = 28, DropDownStyle = ComboBoxStyle.DropDownList };
             _cbFunction.Items.AddRange(new object[] { "Chọn khung", "Chọn LINE" });
             _cbFunction.SelectedIndex = string.IsNullOrWhiteSpace(_lineLayer) ? 0 : 1;
             _cbFunction.SelectionChangeCommitted += (s, e) =>
@@ -550,16 +550,16 @@ namespace CADtools
                 if (_cbFunction.SelectedIndex == 0) PickBlockName(); else PickLineLayer();
                 UpdateModeDisplay();
             };
-            PlaceBtn(card1, _btnPickAgain, 159, 82, 137);
-            PlaceBtn(card1, _btnFilterWindow, 304, 82, 137);
-            PlaceBtn(card1, _btnRefresh, 449, 82, 137);
+            PlaceBtn(card1, _btnPickAgain, 159, 87, 137);
+            PlaceBtn(card1, _btnFilterWindow, 304, 87, 137);
+            PlaceBtn(card1, _btnRefresh, 449, 87, 137);
             StylePrimary(_btnRefresh); // Search mau xanh primary cho noi bat nhu nut In PDF
-            _lblSort = FieldLabel("Sắp xếp", 14, 112, 240); card1.Controls.Add(_lblSort);
-            _cbSortOrder.Left = 14; _cbSortOrder.Top = 133; _cbSortOrder.Width = 283; _cbSortOrder.Height = 25;
+            _lblSort = FieldLabel("Sắp xếp", 14, 121, 240); card1.Controls.Add(_lblSort);
+            _cbSortOrder.Left = 14; _cbSortOrder.Top = 148; _cbSortOrder.Width = 283; _cbSortOrder.Height = 25;
             _cbSortOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbSortOrder);
-            _lblCorner = FieldLabel("Góc so sánh", 305, 112, 240); card1.Controls.Add(_lblCorner);
-            _cbCompareCorner.Left = 305; _cbCompareCorner.Top = 133; _cbCompareCorner.Width = 283; _cbCompareCorner.Height = 25;
+            _lblCorner = FieldLabel("Góc so sánh", 305, 121, 240); card1.Controls.Add(_lblCorner);
+            _cbCompareCorner.Left = 305; _cbCompareCorner.Top = 148; _cbCompareCorner.Width = 283; _cbCompareCorner.Height = 25;
             _cbCompareCorner.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbCompareCorner);
             top.Controls.Add(card1, 0, 0);
@@ -569,30 +569,30 @@ namespace CADtools
             _card2 = card2;
             card2.Margin = new Padding(4, 0, 0, 0);
 
-            card2.Controls.Add(FieldLabel("Thư mục PDF", 14, 30, 300));
-            _txtOutDir.Left = 14; _txtOutDir.Top = 48; _txtOutDir.Width = 516; _txtOutDir.Height = 25;
+            card2.Controls.Add(FieldLabel("Thư mục PDF", 14, 31, 300));
+            _txtOutDir.Left = 14; _txtOutDir.Top = 56; _txtOutDir.Width = 516; _txtOutDir.Height = 25;
             _txtOutDir.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_txtOutDir);
-            _btnBrowseOut.Left = 538; _btnBrowseOut.Top = 47; _btnBrowseOut.Width = 48; _btnBrowseOut.Height = 27;
+            _btnBrowseOut.Left = 538; _btnBrowseOut.Top = 55; _btnBrowseOut.Width = 48; _btnBrowseOut.Height = 27;
             _btnBrowseOut.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             StyleSecondary(_btnBrowseOut);
             card2.Controls.Add(_btnBrowseOut);
-            card2.Controls.Add(FieldLabel("Khổ giấy", 14, 74, 90));
-            _cbPaper.Left = 14; _cbPaper.Top = 95; _cbPaper.Width = 150; _cbPaper.Height = 25;
+            card2.Controls.Add(FieldLabel("Khổ giấy", 14, 88, 90));
+            _cbPaper.Left = 14; _cbPaper.Top = 115; _cbPaper.Width = 150; _cbPaper.Height = 25;
             _cbPaper.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_cbPaper);
-            card2.Controls.Add(FieldLabel("Nét in", 172, 74, 240));
-            _cbStyle.Left = 172; _cbStyle.Top = 95; _cbStyle.Width = 416; _cbStyle.Height = 25;
+            card2.Controls.Add(FieldLabel("Nét in", 172, 88, 240));
+            _cbStyle.Left = 172; _cbStyle.Top = 115; _cbStyle.Width = 416; _cbStyle.Height = 25;
             _cbStyle.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             try { _cbStyle.DropDownWidth = 300; } catch { }
             card2.Controls.Add(_cbStyle);
-            _chkCombinePdf.Left = 14; _chkCombinePdf.Top = 126; _chkCombinePdf.AutoSize = true;
+            _chkCombinePdf.Left = 14; _chkCombinePdf.Top = 148; _chkCombinePdf.AutoSize = true;
             card2.Controls.Add(_chkCombinePdf);
-            _txtCombinedPdfName.Left = 170; _txtCombinedPdfName.Top = 124; _txtCombinedPdfName.Width = 260; _txtCombinedPdfName.Height = 25;
+            _txtCombinedPdfName.Left = 170; _txtCombinedPdfName.Top = 146; _txtCombinedPdfName.Width = 260; _txtCombinedPdfName.Height = 25;
             _txtCombinedPdfName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_txtCombinedPdfName);
             // Nut In PDF nam trong Card2, cung hang voi o ten file gop (ben phai)
-            _btnPrint.Left = 438; _btnPrint.Top = 122; _btnPrint.Width = 150; _btnPrint.Height = 29;
+            _btnPrint.Left = 438; _btnPrint.Top = 144; _btnPrint.Width = 150; _btnPrint.Height = 29;
             _btnPrint.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             StylePrimary(_btnPrint);
             card2.Controls.Add(_btnPrint);
@@ -1567,7 +1567,7 @@ namespace CADtools
 
         private CardPanel MakeCard(string caption)
         {
-            var card = new CardPanel { Dock = DockStyle.Fill, Size = new Size(602, 178) };
+            var card = new CardPanel { Dock = DockStyle.Fill, Size = new Size(602, 188) };
             var cap = new Label { Text = caption, Left = 14, Top = 6, AutoSize = true, UseMnemonic = false, Font = new System.Drawing.Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = VcText };
             card.Controls.Add(cap);
             var div = new Panel { Left = 14, Top = 27, Width = 574, Height = 1, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
