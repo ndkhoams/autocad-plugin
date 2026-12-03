@@ -109,7 +109,7 @@ namespace CADtools
                 Text = currentDstPath ?? ""
             };
             card1.Controls.Add(txtDstPath);
-            btnDstBrowse = new Button { Text = "...", Left = 634, Top = 47, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnDstBrowse = new RoundedButton { Text = "...", Left = 634, Top = 47, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnDstBrowse);
             btnDstBrowse.Click += (s, e) =>
             {
@@ -145,7 +145,7 @@ namespace CADtools
             cbField = new ComboBox { Left = 14, Top = 136, Width = 596, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
             BuildFieldList();
             card1.Controls.Add(cbField);
-            btnAddField = new Button { Text = "Add", Left = 618, Top = 135, Width = 64, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnAddField = new RoundedButton { Text = "Add", Left = 618, Top = 135, Width = 64, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnAddField);
             btnAddField.Click += (s, e) => InsertFieldToken();
             card1.Controls.Add(btnAddField);
@@ -166,7 +166,7 @@ namespace CADtools
             };
             txtOutDir.TextChanged += (s, e) => UpdateAllPreviews();
             card2.Controls.Add(txtOutDir);
-            btnBrowse = new Button { Text = "...", Left = 634, Top = 47, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnBrowse = new RoundedButton { Text = "...", Left = 634, Top = 47, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnBrowse);
             btnBrowse.Click += (s, e) =>
             {
@@ -191,11 +191,11 @@ namespace CADtools
             // Hai nut in van NGANG NHAU: cung kich thuoc, cung style primary xanh la.
             var sepPrint = new Panel { Left = 222, Top = 77, Width = 1, Height = 44, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             card2.Controls.Add(sepPrint);
-            btnPrint = new Button { Text = "Publish to PDF", Left = 14, Top = 90, Width = 192, Height = 29 };
+            btnPrint = new RoundedButton { Text = "Publish to PDF", Left = 14, Top = 90, Width = 192, Height = 29 };
             StylePrimary(btnPrint);
             btnPrint.Click += (s, e) => { CommitAll(); Action = SsmAction.Print; DialogResult = DialogResult.OK; Close(); }; // MODELESS: DialogResult khong tu dong dong form, phai Close() thi lenh in moi chay
             card2.Controls.Add(btnPrint);
-            btnPrintOptions = new Button { Text = "In PDF tùy chọn", Left = 490, Top = 90, Width = 192, Height = 29, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnPrintOptions = new RoundedButton { Text = "In PDF tùy chọn", Left = 490, Top = 90, Width = 192, Height = 29, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StylePrimary(btnPrintOptions);
             btnPrintOptions.Click += (s, e) => { CommitAll(); Action = SsmAction.PrintWithOptions; DialogResult = DialogResult.OK; Close(); }; // MODELESS: nhu nut Publish to PDF
             card2.Controls.Add(btnPrintOptions);
@@ -228,11 +228,11 @@ namespace CADtools
             card3.Controls.Add(chkCollapseSubsets);
             SyncSubsetToggle();
             // Sao chep Page Setup: sheet mau = dong dang highlight, dich = cac sheet da tick.
-            btnCopyPageSetup = new Button { Text = "Sao chép Page Setup", Left = 1050, Top = 5, Width = 200, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnCopyPageSetup = new RoundedButton { Text = "Sao chép Page Setup", Left = 1050, Top = 5, Width = 200, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnCopyPageSetup);
             btnCopyPageSetup.Click += (s, e) => CopyPageSetupFromCurrentRow();
             card3.Controls.Add(btnCopyPageSetup);
-            btnDelete = new Button { Text = "Xóa sheet đã chọn", Left = 1258, Top = 5, Width = 156, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnDelete = new RoundedButton { Text = "Xóa sheet đã chọn", Left = 1258, Top = 5, Width = 156, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnDelete);
             btnDelete.Click += (s, e) => DeleteCheckedSheets();
             card3.Controls.Add(btnDelete);
@@ -653,22 +653,22 @@ namespace CADtools
             };
             Controls.Add(lblSelInfo);
 
-            btnAll = new Button { Text = "Chọn tất cả", Left = 230, Top = btnTop, Width = 120, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+            btnAll = new RoundedButton { Text = "Chọn tất cả", Left = 230, Top = btnTop, Width = 120, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
             StyleSecondary(btnAll);
             btnAll.Click += (s, e) => { _excluded.Clear(); SyncChecks(); UpdateAllPreviews(); };
             Controls.Add(btnAll);
 
-            btnNone = new Button { Text = "Bỏ chọn tất cả", Left = 358, Top = btnTop, Width = 130, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+            btnNone = new RoundedButton { Text = "Bỏ chọn tất cả", Left = 358, Top = btnTop, Width = 130, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
             StyleSecondary(btnNone);
             btnNone.Click += (s, e) => { _excluded.Clear(); foreach (var sh in _sheets) _excluded.Add(sh); SyncChecks(); UpdateAllPreviews(); };
             Controls.Add(btnNone);
 
-            btnExport = new Button { Text = "Xuất Excel", Left = 1058, Top = btnTop, Width = 120, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
+            btnExport = new RoundedButton { Text = "Xuất Excel", Left = 1058, Top = btnTop, Width = 120, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
             StyleSecondary(btnExport);
             btnExport.Click += (s, e) => ExportToExcel();
             Controls.Add(btnExport);
 
-            btnSave = new Button { Text = "Lưu Sheet Set", Left = 1186, Top = btnTop, Width = 150, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
+            btnSave = new RoundedButton { Text = "Lưu Sheet Set", Left = 1186, Top = btnTop, Width = 150, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
             StyleSecondary(btnSave);
             btnSave.Click += (s, e) =>
             {
@@ -706,7 +706,7 @@ namespace CADtools
                 }
             };
 
-            btnCancel = new Button { Text = "Đóng", Left = 1344, Top = btnTop, Width = 96, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right, DialogResult = DialogResult.Cancel };
+            btnCancel = new RoundedButton { Text = "Đóng", Left = 1344, Top = btnTop, Width = 96, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right, DialogResult = DialogResult.Cancel };
             StyleSecondary(btnCancel);
 
             Controls.Add(btnSave); Controls.Add(btnCancel);
@@ -1311,6 +1311,86 @@ namespace CADtools
                     Region = new Region(path);
                     if (old != null) old.Dispose();
                 }
+            }
+
+            private static System.Drawing.Drawing2D.GraphicsPath RoundedRect(Rectangle r, int rad)
+            {
+                var p = new System.Drawing.Drawing2D.GraphicsPath();
+                int d = rad * 2;
+                p.AddArc(r.X, r.Y, d, d, 180, 90);
+                p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+                p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+                p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+                p.CloseFigure();
+                return p;
+            }
+        }
+
+        // Nut bo goc (Button WinForms mac dinh vuong) - tu ve nen/vien/chu, hover/nhan doi mau nhe
+        private class RoundedButton : Button
+        {
+            private bool _hover, _pressed;
+            public int Radius { get; set; } = 6;
+
+            public RoundedButton()
+            {
+                FlatStyle = FlatStyle.Flat;
+                FlatAppearance.BorderSize = 0;
+                DoubleBuffered = true;
+            }
+
+            protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _hover = true; Invalidate(); }
+            protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); _hover = false; _pressed = false; Invalidate(); }
+            protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); _pressed = true; Invalidate(); }
+            protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _pressed = false; Invalidate(); }
+            protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); Invalidate(); }
+
+            protected override void OnResize(EventArgs e)
+            {
+                base.OnResize(e);
+                using (var path = RoundedRect(new Rectangle(0, 0, Width, Height), Radius))
+                {
+                    var old = Region;
+                    Region = new Region(path);
+                    if (old != null) old.Dispose();
+                }
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                Color bg = BackColor;
+                Color border = FlatAppearance.BorderColor;
+                if (!Enabled) bg = Color.FromArgb(241, 242, 244);
+                else if (_pressed) bg = Shade(bg, 0.88f);
+                else if (_hover) bg = HoverShade(bg);
+                using (var path = RoundedRect(new Rectangle(0, 0, Width - 1, Height - 1), Radius))
+                using (var brush = new SolidBrush(bg))
+                using (var pen = new Pen(border))
+                {
+                    g.FillPath(brush, path);
+                    if (border != Color.Empty) g.DrawPath(pen, path);
+                }
+                TextRenderer.DrawText(g, Text, Font, ClientRectangle,
+                    Enabled ? ForeColor : Color.FromArgb(156, 163, 175),
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                if (Focused) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(ClientRectangle, -4, -4));
+            }
+
+            private static Color HoverShade(Color c)
+            {
+                // Nut trang (phu) -> xanh la rat nhat; nut mau (primary) -> dam hon 8%
+                if (c.R > 240 && c.G > 240 && c.B > 240) return Color.FromArgb(234, 244, 238);
+                return Shade(c, 0.92f);
+            }
+
+            private static Color Shade(Color c, float f)
+            {
+                return Color.FromArgb(
+                    Math.Min(255, (int)(c.R * f)),
+                    Math.Min(255, (int)(c.G * f)),
+                    Math.Min(255, (int)(c.B * f)));
             }
 
             private static System.Drawing.Drawing2D.GraphicsPath RoundedRect(Rectangle r, int rad)
