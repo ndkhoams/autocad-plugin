@@ -1340,8 +1340,7 @@ namespace CADtools
         {
             try
             {
-                // Ẩn form để quay lại màn hình CAD và chọn đối tượng
-                try { this.Hide(); } catch { }
+                // Giữ nguyên cửa sổ tool khi pick trên bản vẽ (không tự ẩn/tắt khi click ra ngoài)
 
                 while (true)
                 {
@@ -1419,8 +1418,8 @@ namespace CADtools
             }
             finally
             {
-                // Chỉ hiện lại form — KHÔNG RefreshList ở đây: quét danh sách là việc của nút Search.
-                try { this.Show(); this.Activate(); } catch { }
+                // Chỉ đưa focus về form — KHÔNG RefreshList ở đây: quét danh sách là việc của nút Search.
+                try { this.Activate(); } catch { }
             }
         }
 
@@ -1446,8 +1445,7 @@ namespace CADtools
         {
             try
             {
-                // Ẩn form để quay lại màn hình CAD và chọn đối tượng
-                try { this.Hide(); } catch { }
+                // Giữ nguyên cửa sổ tool khi pick trên bản vẽ (không tự ẩn/tắt khi click ra ngoài)
 
                 while (true)
                 {
@@ -1498,7 +1496,7 @@ namespace CADtools
             }
             finally
             {
-                try { this.Show(); this.Activate(); } catch { }
+                try { this.Activate(); } catch { }
             }
         }
 
@@ -1509,14 +1507,13 @@ namespace CADtools
             HashSet<string> picked = null;
             try
             {
-                // Ẩn form để quay lại màn hình CAD và quét vùng
-                try { this.Hide(); } catch { }
+                // Giữ nguyên cửa sổ tool khi quét vùng trên bản vẽ (không tự ẩn/tắt khi click ra ngoài)
 
                 picked = _logic.PromptSelectBlockHandles(_ed);
             }
             finally
             {
-                try { this.Show(); this.Activate(); } catch { }
+                try { this.Activate(); } catch { }
             }
 
             if (picked != null && picked.Count > 0)
