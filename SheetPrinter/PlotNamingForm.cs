@@ -105,15 +105,15 @@ namespace CADtools
             {
                 Left = fieldL,
                 Top = 4,
-                Width = rightEdge - fieldL - 50,
+                Width = 600,
                 Height = 26,
-                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Anchor = AnchorStyles.Top | AnchorStyles.Left,
                 ReadOnly = true,
                 Text = currentDstPath ?? ""
             };
             Controls.Add(txtDstPath);
 
-            btnDstBrowse = new Button { Text = "...", Left = rightEdge - 44, Top = 3, Width = 44, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnDstBrowse = new Button { Text = "...", Left = 794, Top = 3, Width = 44, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left };
             btnDstBrowse.Click += (s, e) =>
             {
                 using (var dlg = new OpenFileDialog())
@@ -135,13 +135,13 @@ namespace CADtools
             // shift the rest of controls down by 30px
             const int dy = 30;
 
-            var lblTpl = new Label { Text = "Tên file PDF:", Left = 20, Top = 8 + dy, Width = labelW, Height = 26, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            var lblTpl = new Label { Text = "Tên file PDF:", Left = 852, Top = 6, Width = 100, Height = 26, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
             Controls.Add(lblTpl);
             txtTemplate = new TextBox
             {
-                Left = fieldL,
-                Top = 6 + dy,
-                Width = rightEdge - fieldL,
+                Left = 956,
+                Top = 4,
+                Width = rightEdge - 956,
                 Height = 26,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 Text = "$(SheetNumber)-Sht$(SHT)-($(Revision))"
@@ -149,13 +149,13 @@ namespace CADtools
             txtTemplate.TextChanged += (s, e) => UpdateAllPreviews();
             Controls.Add(txtTemplate);
 
-            var lblTok = new Label { Text = "Add Field:", Left = 20, Top = 40 + dy, Width = labelW, Height = 26, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            var lblTok = new Label { Text = "Add Field:", Left = 20, Top = 8 + dy, Width = labelW, Height = 26, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
             Controls.Add(lblTok);
             pnlTokens = new FlowLayoutPanel
             {
                 Left = fieldL,
-                Top = 38 + dy,
-                Width = rightEdge - fieldL - 296,
+                Top = 6 + dy,
+                Width = rightEdge - fieldL,
                 Height = 34,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 AutoScroll = true,
@@ -165,12 +165,12 @@ namespace CADtools
             Controls.Add(pnlTokens);
             BuildTokenButtons();
 
-            var lblDir = new Label { Text = "Thư mục lưu PDF:", Left = 20, Top = 82 + dy, Width = labelW, Height = 26, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            var lblDir = new Label { Text = "Thư mục lưu PDF:", Left = 20, Top = 50 + dy, Width = labelW, Height = 26, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
             Controls.Add(lblDir);
             txtOutDir = new TextBox
             {
                 Left = fieldL,
-                Top = 80 + dy,
+                Top = 48 + dy,
                 Width = 520,
                 Height = 26,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left,
@@ -178,7 +178,7 @@ namespace CADtools
             };
             txtOutDir.TextChanged += (s, e) => UpdateAllPreviews();
             Controls.Add(txtOutDir);
-            btnBrowse = new Button { Text = "...", Left = 716, Top = 79 + dy, Width = 34, Height = 28 };
+            btnBrowse = new Button { Text = "...", Left = 716, Top = 47 + dy, Width = 34, Height = 28 };
             btnBrowse.Click += (s, e) =>
             {
                 // Hộp chọn thư mục thật (FolderPicker): mở tới đâu bấm nút chọn
@@ -189,27 +189,27 @@ namespace CADtools
             Controls.Add(btnBrowse);
 
             // Nut publish chinh nam ngay sau o thu muc
-            btnPrint = new Button { Text = "Publish to PDF", Left = 762, Top = 79 + dy, Width = 134, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left };
+            btnPrint = new Button { Text = "Publish to PDF", Left = 762, Top = 47 + dy, Width = 134, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left };
             btnPrint.Click += (s, e) => { CommitAll(); Action = SsmAction.Print; DialogResult = DialogResult.OK; Close(); }; // MODELESS: DialogResult khong tu dong dong form, phai Close() thi lenh in moi chay
             Controls.Add(btnPrint);
 
-            // Gộp PDF: cùng hàng Add Field, nằm bên phải panel token
-            chkMerged = new CheckBox { Text = "Gộp tất cả vào 1 file PDF", Left = rightEdge - 288, Top = 42 + dy, Width = 280, Height = 24, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            // Gộp PDF: hang tren bang, ben trai cung Hien day du cot + Thu gon subset
+            chkMerged = new CheckBox { Text = "Gộp tất cả vào 1 file PDF", Left = 20, Top = 81 + dy, Width = 280, Height = 24, Anchor = AnchorStyles.Top | AnchorStyles.Left };
             chkMerged.CheckedChanged += (s, e) => UpdateAllPreviews();
             Controls.Add(chkMerged);
 
             // Cum in tuy chon: cung hang "Thu muc luu PDF", ngay sau nut Publish to PDF
-            var sepOptions = new Label { Left = 908, Top = 77 + dy, Width = 3, Height = 28, BorderStyle = BorderStyle.Fixed3D };
+            var sepOptions = new Label { Left = 908, Top = 45 + dy, Width = 3, Height = 28, BorderStyle = BorderStyle.Fixed3D };
             Controls.Add(sepOptions);
 
-            var lblPaper = new Label { Text = "Khổ giấy:", Left = 920, Top = 82 + dy, Width = 70, Height = 24, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-            cbPaper = new ComboBox { Left = 994, Top = 80 + dy, Width = 56, Height = 26, DropDownStyle = ComboBoxStyle.DropDownList };
+            var lblPaper = new Label { Text = "Khổ giấy:", Left = 920, Top = 50 + dy, Width = 70, Height = 24, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            cbPaper = new ComboBox { Left = 994, Top = 48 + dy, Width = 56, Height = 26, DropDownStyle = ComboBoxStyle.DropDownList };
             cbPaper.Items.AddRange(new object[] { "A0", "A1", "A2", "A3" });
             cbPaper.SelectedItem = "A3";
-            var lblStyle = new Label { Text = "Nét in:", Left = 1058, Top = 82 + dy, Width = 56, Height = 24, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-            cbStyle = new ComboBox { Left = 1118, Top = 80 + dy, Width = 170, DropDownWidth = 280, Height = 26, DropDownStyle = ComboBoxStyle.DropDownList };
+            var lblStyle = new Label { Text = "Nét in:", Left = 1058, Top = 50 + dy, Width = 56, Height = 24, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            cbStyle = new ComboBox { Left = 1118, Top = 48 + dy, Width = 170, DropDownWidth = 280, Height = 26, DropDownStyle = ComboBoxStyle.DropDownList };
             LoadPlotStyles();
-            btnPrintOptions = new Button { Text = "In tùy chọn", Left = 1296, Top = 79 + dy, Width = 124, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left };
+            btnPrintOptions = new Button { Text = "In tùy chọn", Left = 1296, Top = 47 + dy, Width = 124, Height = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left };
             btnPrintOptions.Click += (s, e) => { CommitAll(); Action = SsmAction.PrintWithOptions; DialogResult = DialogResult.OK; Close(); }; // MODELESS: nhu nut Publish to PDF
             Controls.Add(lblPaper);
             Controls.Add(cbPaper);
@@ -222,9 +222,9 @@ namespace CADtools
             var lblHint = new Label
             {
                 Text = "Publish to PDF: Xuất PDF theo định dạng sẵn của Sheetset; In tùy chọn: Xuất PDF theo khổ giấy và nét in tùy chọn khác",
-                Left = 20,
-                Top = 114 + dy,
-                Width = rightEdge - 20 - 536,
+                Left = 626,
+                Top = 82 + dy,
+                Width = rightEdge - 626,
                 Height = 24,
                 ForeColor = Color.Gray,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
@@ -232,28 +232,25 @@ namespace CADtools
             Controls.Add(lblHint);
 
             // Nut thu gon/bung toan bo subset (nhan doi theo trang thai hien tai).
-            btnToggleSubsets = new Button { Text = "Thu gọn tất cả subset", Left = rightEdge - 176, Top = 112 + dy, Width = 176, Height = 26, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnToggleSubsets = new Button { Text = "Thu gọn tất cả subset", Left = 440, Top = 80 + dy, Width = 176, Height = 26, Anchor = AnchorStyles.Top | AnchorStyles.Left };
             btnToggleSubsets.Click += (s, e) => ToggleAllSubsets();
             Controls.Add(btnToggleSubsets);
             UpdateSubsetToggleText();
 
-            // Sao chep Page Setup + tick hien day du cot: cung hang voi nut thu gon subset, ngay tren bang.
-            btnCopyPageSetup = new Button { Text = "Sao chép Page Setup", Left = rightEdge - 526, Top = 112 + dy, Width = 210, Height = 26, Anchor = AnchorStyles.Top | AnchorStyles.Right };
-            btnCopyPageSetup.Click += (s, e) => CopyPageSetupFromCurrentRow();
-            Controls.Add(btnCopyPageSetup);
+            // Tick hien day du cot: hang tren bang, ben trai cung Gop tat ca + Thu gon subset.
 
             // Tick hien day du cot / bo tick = ban rut gon (an Rev, Rev Date, Issue Purpose, SHT, CONT).
             // Lua chon duoc nho qua cac lan chay SSP (%AppData%\CADtools\SSP_FullColumns.txt).
-            chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = rightEdge - 308, Top = 113 + dy, Width = 124, Height = 24, Anchor = AnchorStyles.Top | AnchorStyles.Right, Checked = LoadFullColumnsPref() };
+            chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 308, Top = 81 + dy, Width = 124, Height = 24, Anchor = AnchorStyles.Top | AnchorStyles.Left, Checked = LoadFullColumnsPref() };
             chkFullColumns.CheckedChanged += (s, e) => { ApplyColumnVisibility(); SaveFullColumnsPref(chkFullColumns.Checked); };
             Controls.Add(chkFullColumns);
 
             dgv = new DataGridView
             {
                 Left = 20,
-                Top = 144 + dy,
+                Top = 112 + dy,
                 Width = rightEdge - 20,
-                Height = 566,
+                Height = 598,
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 AllowUserToAddRows = false,
                 ReadOnly = false,
@@ -649,7 +646,7 @@ namespace CADtools
             lblSelInfo = new Label
             {
                 Text = "",
-                Left = 740,
+                Left = 956,
                 Top = btnTop + 5,
                 Width = 250,
                 Height = 22,
@@ -666,7 +663,12 @@ namespace CADtools
             btnDelete.Click += (s, e) => DeleteCheckedSheets();
             Controls.Add(btnDelete);
 
-            btnSave = new Button { Text = "Lưu Sheet Set", Left = 580, Top = btnTop, Width = 150, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+            // Sao chep Page Setup: sheet mau = dong dang highlight, dich = cac sheet da tick.
+            btnCopyPageSetup = new Button { Text = "Sao chép Page Setup", Left = 580, Top = btnTop, Width = 210, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+            btnCopyPageSetup.Click += (s, e) => CopyPageSetupFromCurrentRow();
+            Controls.Add(btnCopyPageSetup);
+
+            btnSave = new Button { Text = "Lưu Sheet Set", Left = 798, Top = btnTop, Width = 150, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
             btnSave.Click += (s, e) =>
             {
                 try
