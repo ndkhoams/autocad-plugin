@@ -35,6 +35,11 @@
   <PropertyGroup>
     <ApplicationIcon>installler.ico</ApplicationIcon>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- Duong dan payload de nhung: build qua CADtools.csproj thi truyen ban moi trong obj;
+         build rieng project nay thi dung ban seed tracked Payload\payload.zip. -->
+    <PayloadZipPath Condition="'$(PayloadZipPath)' == ''">Payload\payload.zip</PayloadZipPath>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -55,7 +60,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-    <EmbeddedResource Include="Payload\payload.zip">
+    <EmbeddedResource Include="$(PayloadZipPath)">
+      <Link>Payload\payload.zip</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>

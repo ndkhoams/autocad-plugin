@@ -10,7 +10,11 @@ param(
 	[string]$R24Output,
 
 	[Parameter(Mandatory = $true)]
-	[string]$R25Output
+	[string]$R25Output,
+
+	# Neu co OutputZip: ghi payload da lam moi vao do (thuong la obj\...\payload.zip),
+	# giu nguyen file seed PayloadZip (tracked) khong bi build sua -> working tree sach.
+	[string]$OutputZip
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,9 +35,18 @@ foreach ($output in $outputs.GetEnumerator()) {
 	}
 }
 
+$destinationZip = $PayloadZip
+if (-not [string]::IsNullOrWhiteSpace($OutputZip)) {
+	$destinationZip = $OutputZip
+	$destinationDir = [System.IO.Path]::GetDirectoryName($destinationZip)
+	if (-not [string]::IsNullOrWhiteSpace($destinationDir)) {
+		New-Item -ItemType Directory -Path $destinationDir -Force | Out-Null
+	}
+}
+
 $workDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("CADtoolsPayload_" + [Guid]::NewGuid().ToString('N'))
 $stagingDirectory = Join-Path $workDirectory 'staging'
-$tempZip = Join-Path ([System.IO.Path]::GetDirectoryName($PayloadZip)) ("payload." + [Guid]::NewGuid().ToString('N') + '.zip')
+$tempZip = Join-Path ([System.IO.Path]::GetDirectoryName($destinationZip)) ("payload." + [Guid]::NewGuid().ToString('N') + '.zip')
 
 try {
 	New-Item -ItemType Directory -Path $stagingDirectory -Force | Out-Null
@@ -55,7 +68,7 @@ try {
 	}
 
 	Compress-Archive -Path (Join-Path $stagingDirectory '*') -DestinationPath $tempZip -CompressionLevel Optimal
-	Move-Item -LiteralPath $tempZip -Destination $PayloadZip -Force
+	Move-Item -LiteralPath $tempZip -Destination $destinationZip -Force
 }
 finally {
 	if (Test-Path -LiteralPath $tempZip) {
@@ -67,4 +80,4 @@ finally {
 	}
 }
 
-Write-Host "Updated payload: $PayloadZip"
+Write-Host "Updated payload: $destinationZip"

@@ -97,15 +97,27 @@
 			Properties="Configuration=$(Configuration);CadApiGroup=R25;CadYear=2026;BuildAllApiGroups=true;BaseIntermediateOutputPath=obj\R25\;MSBuildProjectExtensionsPath=obj\R25\;IntermediateOutputPath=obj\R25\$(Configuration)\;OutputPath=bin\R25\$(Configuration)\" />
 	</Target>
 
+	<!-- Dong goi payload vao obj (PayloadZipOutput), KHONG ghi de file tracked Installer\Payload\payload.zip:
+	     file tracked chi la ban seed chua khung CADtools.bundle (PackageContents.xml, Install.reg...),
+	     build khong lam ban working tree. Installer nhung payload tu obj qua property PayloadZipPath;
+	     build rieng project Installer (khong qua target nay) thi dung ban seed tracked. -->
 	<Target Name="PackagePayload" AfterTargets="BuildOtherApiGroups" Condition="'$(BuildAllApiGroups)' != 'true' and '$(DesignTimeBuild)' != 'true'">
-		<Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\PackagePayload.ps1&quot; -PayloadZip &quot;$(PayloadZip)&quot; -R23Output &quot;$(MSBuildProjectDirectory)\bin\R23\$(Configuration)&quot; -R24Output &quot;$(MSBuildProjectDirectory)\bin\R24\$(Configuration)&quot; -R25Output &quot;$(MSBuildProjectDirectory)\bin\R25\$(Configuration)&quot;" />
+		<PropertyGroup>
+			<PayloadZipOutput Condition="'$(PayloadZipOutput)' == ''">$(MSBuildProjectDirectory)\$(IntermediateOutputPath)payload.zip</PayloadZipOutput>
+		</PropertyGroup>
+		<Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\PackagePayload.ps1&quot; -PayloadZip &quot;$(PayloadZip)&quot; -OutputZip &quot;$(PayloadZipOutput)&quot; -R23Output &quot;$(MSBuildProjectDirectory)\bin\R23\$(Configuration)&quot; -R24Output &quot;$(MSBuildProjectDirectory)\bin\R24\$(Configuration)&quot; -R25Output &quot;$(MSBuildProjectDirectory)\bin\R25\$(Configuration)&quot;" />
 	</Target>
 
 	<Target Name="BuildInstaller" AfterTargets="PackagePayload" Condition="'$(BuildAllApiGroups)' != 'true' and '$(DesignTimeBuild)' != 'true'">
+		<PropertyGroup>
+			<PayloadZipOutput Condition="'$(PayloadZipOutput)' == ''">$(MSBuildProjectDirectory)\$(IntermediateOutputPath)payload.zip</PayloadZipOutput>
+			<PayloadZipForInstaller>$(PayloadZipOutput)</PayloadZipForInstaller>
+			<PayloadZipForInstaller Condition="!Exists('$(PayloadZipOutput)')">$(PayloadZip)</PayloadZipForInstaller>
+		</PropertyGroup>
 		<MSBuild Projects="$(InstallerProject)"
 			Targets="Build"
 			BuildInParallel="false"
-			Properties="Configuration=$(InstallerConfiguration);Platform=AnyCPU" />
+			Properties="Configuration=$(InstallerConfiguration);Platform=AnyCPU;PayloadZipPath=$(PayloadZipForInstaller)" />
 	</Target>
 
 	<Target Name="BuildOtherApiGroups" AfterTargets="Build" Condition="'$(BuildAllApiGroups)' != 'true'">

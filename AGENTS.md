@@ -27,6 +27,7 @@ Hướng dẫn cho AI coding agent (Muse Code / Muse) làm việc trong repo nà
 | `LayoutRenamer.cs` | Đổi tên layout hàng loạt |
 | `RibbonSetup.cs` | Dựng ribbon CADtools |
 | `UpdateCommands.cs`, `UpdateBuildTimestamp.ps1` | Lệnh cập nhật + script đóng dấu thời gian build |
+| `Installer/` (`EXE-comp.csproj`, `Program.cs`), `PackagePayload.ps1` | Trình cài đặt EXE (nhúng payload.zip chứa CADtools.bundle R23/R24/R25); build tự động qua target PackagePayload + BuildInstaller; payload đóng gói vào obj, file tracked `Installer/Payload/payload.zip` chỉ là bản seed |
 
 ## 4. Luật làm việc — BẮT BUỘC
 
