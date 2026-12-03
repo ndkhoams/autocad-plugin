@@ -98,7 +98,7 @@ namespace CADtools
             BackColor = Color.FromArgb(250, 250, 250);
 
             // ===== Card 1: Sheet Set & ten file PDF =====
-            card1 = MakeCard(16, 10, 712, 171, "1. Sheet Set & tên file PDF", AnchorStyles.Top | AnchorStyles.Left, true);
+            card1 = MakeCard(16, 10, 712, 150, "1. Sheet Set & tên file PDF", AnchorStyles.Top | AnchorStyles.Left, true);
             card1.Controls.Add(FieldLabel("Tệp Sheet Set (.dst)", 14, 32, 300));
             txtDstPath = new TextBox
             {
@@ -132,7 +132,7 @@ namespace CADtools
             card1.Controls.Add(FieldLabel("Tên file PDF", 14, 77, 300));
             txtTemplate = new TextBox
             {
-                Left = 14, Top = 92, Width = 668, Height = 25,
+                Left = 14, Top = 92, Width = 396, Height = 25,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
                 Text = "$(SheetNumber)-Sht$(SHT)-($(Revision))"
@@ -140,18 +140,18 @@ namespace CADtools
             txtTemplate.TextChanged += (s, e) => UpdateAllPreviews();
             card1.Controls.Add(txtTemplate);
 
-            // Add Field dang dropdown + nut Add o hang rieng duoi Ten file PDF: chon field roi bam Add de chen $(Field) vao ten file PDF
-            card1.Controls.Add(FieldLabel("Add Field:", 14, 121, 170));
-            cbField = new ComboBox { Left = 14, Top = 136, Width = 596, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+            // Add Field dang dropdown + nut Add cung hang Ten file PDF: chon field roi bam Add de chen $(Field) vao ten file PDF
+            var lblAdd = FieldLabel("Add Field:", 418, 77, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
+            cbField = new ComboBox { Left = 418, Top = 92, Width = 208, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             BuildFieldList();
             card1.Controls.Add(cbField);
-            btnAddField = new RoundedButton { Text = "Add", Left = 618, Top = 135, Width = 64, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnAddField = new RoundedButton { Text = "Add", Left = 634, Top = 91, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnAddField);
             btnAddField.Click += (s, e) => InsertFieldToken();
             card1.Controls.Add(btnAddField);
 
             // ===== Card 2: Xuat PDF =====
-            card2 = MakeCard(736, 10, 708, 171, "2. Xuất PDF", AnchorStyles.Top | AnchorStyles.Left, true);
+            card2 = MakeCard(736, 10, 708, 150, "2. Xuất PDF", AnchorStyles.Top | AnchorStyles.Left, true);
             chkMerged = new CheckBox { Text = "Gộp tất cả vào 1 file PDF", Left = 420, Top = 8, Width = 274, Height = 20, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             chkMerged.CheckedChanged += (s, e) => UpdateAllPreviews();
             card2.Controls.Add(chkMerged);
@@ -204,9 +204,9 @@ namespace CADtools
             {
                 Text = "Publish to PDF: Xuất PDF theo định dạng sẵn của Sheetset; In PDF tùy chọn: Xuất PDF theo khổ giấy và nét in tùy chọn khác",
                 Left = 14,
-                Top = 128,
+                Top = 121,
                 Width = 668,
-                Height = 32,
+                Height = 24,
                 Font = new Font("Segoe UI", 8.5f),
                 ForeColor = VcMuted,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
@@ -216,7 +216,7 @@ namespace CADtools
 
 
             // ===== Card 3: Danh sach sheet =====
-            var card3 = MakeCard(16, 189, 1428, 555, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
+            var card3 = MakeCard(16, 168, 1428, 576, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
             // Tick hien day du cot / bo tick = ban rut gon (an Rev, Rev Date, Issue Purpose, SHT, CONT).
             // Lua chon duoc nho qua cac lan chay SSP (%AppData%\CADtools\SSP_FullColumns.txt).
             chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 230, Top = 9, Width = 140, Height = 20, Checked = LoadFullColumnsPref() };
@@ -243,7 +243,7 @@ namespace CADtools
                 Left = 14,
                 Top = 42,
                 Width = 1400,
-                Height = 501,
+                Height = 522,
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 AllowUserToAddRows = false,
                 ReadOnly = false,

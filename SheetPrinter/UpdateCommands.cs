@@ -14,7 +14,7 @@ namespace CADtools
 {
     public class UpdateCommands
     {
-        private const string BuildTimestamp = "20261203-150918";
+        private const string BuildTimestamp = "20261203-152503";
         private const string LatestSourceUrl = "https://raw.githubusercontent.com/ndkhoams/autocad-plugin/main/SheetPrinter/UpdateCommands.cs";
         private const string VersionApiUrl = "https://check-ver.khoand21.workers.dev/cadtools/version";
         private const string DownloadUrl = "https://raw.githubusercontent.com/ndkhoams/autocad-plugin/main/AutoCad_SSP.iso";
