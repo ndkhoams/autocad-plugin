@@ -1543,7 +1543,7 @@ namespace CADtools
         private CardPanel MakeCard(string caption)
         {
             var card = new CardPanel { Dock = DockStyle.Fill, Size = new Size(602, 212) };
-            var cap = new Label { Text = caption, Left = 14, Top = 6, AutoSize = true, UseMnemonic = false, Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = VcText };
+            var cap = new Label { Text = caption, Left = 14, Top = 6, AutoSize = true, UseMnemonic = false, Font = new System.Drawing.Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = VcText };
             card.Controls.Add(cap);
             var div = new Panel { Dock = DockStyle.Top, Height = 1, Margin = new Padding(14, 27, 14, 0), BackColor = VcBorder };
             card.Controls.Add(div);
@@ -1552,7 +1552,7 @@ namespace CADtools
 
         private static Label FieldLabel(string text, int left, int top, int width)
         {
-            return new Label { Text = text, Left = left, Top = top, Width = width, Height = 15, Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = VcLabel };
+            return new Label { Text = text, Left = left, Top = top, Width = width, Height = 15, Font = new System.Drawing.Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = VcLabel };
         }
 
         private static void StylePrimary(Button b)
@@ -1561,7 +1561,7 @@ namespace CADtools
             b.ForeColor = Color.White;
             b.FlatStyle = FlatStyle.Flat;
             b.FlatAppearance.BorderSize = 0;
-            b.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+            b.Font = new System.Drawing.Font("Segoe UI", 9.75f, FontStyle.Bold);
             b.UseVisualStyleBackColor = false;
         }
 
@@ -1602,7 +1602,7 @@ namespace CADtools
                 using (var path = RoundedRect(new Rectangle(0, 0, Width, Height), 10))
                 {
                     var old = Region;
-                    Region = new Region(path);
+                    Region = new System.Drawing.Region(path);
                     if (old != null) old.Dispose();
                 }
             }
@@ -1645,7 +1645,7 @@ namespace CADtools
                 using (var path = RoundedRect(new Rectangle(0, 0, Width, Height), Radius))
                 {
                     var old = Region;
-                    Region = new Region(path);
+                    Region = new System.Drawing.Region(path);
                     if (old != null) old.Dispose();
                 }
             }
