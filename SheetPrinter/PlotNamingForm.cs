@@ -34,7 +34,7 @@ namespace CADtools
         private FlowLayoutPanel pnlTokens;
         private CheckBox chkMerged;
         private DataGridView dgv;
-        private Button btnBrowse, btnPrint, btnPrintOptions, btnSave, btnExport, btnCancel, btnAll, btnNone, btnDelete;
+        private Button btnBrowse, btnPrint, btnPrintOptions, btnSave, btnExport, btnCancel, btnAll, btnNone, btnDelete, btnCopyPageSetup;
         private ComboBox cbPaper, cbStyle;
         private Label lblSelInfo;
         private readonly HashSet<SheetInfo> _excluded = new HashSet<SheetInfo>();
@@ -689,10 +689,128 @@ namespace CADtools
 
             Controls.Add(btnSave); Controls.Add(btnCancel);
             btnCancel.Click += (s, e) => { try { Close(); } catch { } }; // MODELESS: DialogResult=Cancel khong tu dong dong form
+
+            // Sao chep Page Setup: sheet mau = dong dang highlight, dich = cac sheet da tick.
+            btnCopyPageSetup = new Button { Text = "Sao chép Page Setup", Left = 1000, Top = btnTop, Width = 210, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+            btnCopyPageSetup.Click += (s, e) => CopyPageSetupFromCurrentRow();
+            Controls.Add(btnCopyPageSetup);
+
             AcceptButton = btnPrint; CancelButton = btnCancel;
 
             UpdateAllPreviews();
             UpdateSelectionInfo();
+        }
+
+        // Sao chep Page Setup tu sheet mau (dong dang highlight) sang cac sheet da tick.
+        // DWG dong: ghi thang vao file. DWG dang mo: ap dung trong bo nho (user tu luu file sau).
+        private void CopyPageSetupFromCurrentRow()
+        {
+            try
+            {
+                CommitAll();
+
+                var sample = dgv.CurrentRow == null ? null : dgv.CurrentRow.Tag as SheetInfo;
+                if (sample == null)
+                {
+                    MessageBox.Show(this, "Hãy bấm chọn (highlight) một dòng sheet để làm sheet mẫu trước.", "Sao chép Page Setup", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (string.IsNullOrWhiteSpace(sample.DwgPath) || !File.Exists(sample.DwgPath) || string.IsNullOrWhiteSpace(sample.LayoutName))
+                {
+                    MessageBox.Show(this, "Sheet mẫu chưa có DWG/Layout hợp lệ.", "Sao chép Page Setup", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var targets = SelectedSheets.Where(s => !ReferenceEquals(s, sample)).ToList();
+                if (targets.Count == 0)
+                {
+                    MessageBox.Show(this, "Chưa tick sheet đích nào (ngoài sheet mẫu).", "Sao chép Page Setup", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                string sampleLabel = SampleLabel(sample);
+                string confirmText =
+                    "Sheet mẫu: " + sampleLabel + "\n"
+                    + "Layout: " + sample.LayoutName + "\n"
+                    + "DWG: " + Path.GetFileName(sample.DwgPath) + "\n\n"
+                    + "Sao chép Page Setup (máy in, khổ giấy, vùng in, tỉ lệ, nét in, hướng giấy...) sang " + targets.Count + " sheet đã tick?\n\n"
+                    + "- DWG đang đóng: ghi thẳng vào file.\n"
+                    + "- DWG đang mở: áp dụng trong bộ nhớ, cần lưu file sau.";
+                if (MessageBox.Show(this, confirmText, "Sao chép Page Setup", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+
+                Form progressForm = null;
+                Label progressLabel = null;
+                ProgressBar progressBar = null;
+                try
+                {
+                    progressForm = new Form
+                    {
+                        Text = "SSP - Sao chép Page Setup",
+                        Width = 520,
+                        Height = 135,
+                        FormBorderStyle = FormBorderStyle.FixedDialog,
+                        StartPosition = FormStartPosition.CenterScreen,
+                        MaximizeBox = false,
+                        MinimizeBox = false,
+                        ShowInTaskbar = false
+                    };
+                    progressLabel = new Label { Left = 16, Top = 14, Width = 480, Height = 24, AutoEllipsis = true, Text = "Đang chuẩn bị..." };
+                    progressBar = new ProgressBar { Left = 16, Top = 48, Width = 480, Height = 22, Minimum = 0, Maximum = 100 };
+                    progressForm.Controls.Add(progressLabel);
+                    progressForm.Controls.Add(progressBar);
+                    Autodesk.AutoCAD.ApplicationServices.Application.ShowModelessDialog(progressForm);
+
+                    var result = PageSetupCopier.Copy(sample, targets, (done, total, label) =>
+                    {
+                        try
+                        {
+                            if (progressBar == null || progressBar.IsDisposed) return;
+                            progressBar.Value = total > 0 ? Math.Max(0, Math.Min(100, done * 100 / total)) : 100;
+                            progressLabel.Text = "Đang sao chép " + done + "/" + total + ": " + label;
+                            progressLabel.Refresh();
+                            progressBar.Refresh();
+                            System.Windows.Forms.Application.DoEvents();
+                        }
+                        catch { }
+                    });
+
+                    var doc = Autodesk.AutoCAD.ApplicationServices.Application.DocumentManager.MdiActiveDocument;
+                    var ed = doc == null ? null : doc.Editor;
+                    if (ed != null)
+                    {
+                        ed.WriteMessage("\n[SSP] Sao chép Page Setup từ '" + sampleLabel + "': " + result.Ok + " thành công, " + result.Skipped + " bỏ qua, " + result.Failed + " lỗi.");
+                        foreach (var m in result.Messages) ed.WriteMessage("\n- " + m);
+                    }
+
+                    string summary = "Hoàn tất: " + result.Ok + " sheet đã sao chép, " + result.Skipped + " bỏ qua, " + result.Failed + " lỗi.";
+                    if (result.Messages.Count > 0)
+                    {
+                        var shown = result.Messages.Take(10).ToList();
+                        summary += "\n\n- " + string.Join("\n- ", shown.ToArray());
+                        if (result.Messages.Count > shown.Count) summary += "\n... (chi tiết đầy đủ ở dòng lệnh AutoCAD)";
+                    }
+                    MessageBox.Show(this, summary, "Sao chép Page Setup", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                finally
+                {
+                    try { if (progressForm != null && !progressForm.IsDisposed) progressForm.Close(); } catch { }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Lỗi sao chép Page Setup: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string SampleLabel(SheetInfo sheet)
+        {
+            string n = (sheet == null || sheet.Number == null) ? "" : sheet.Number.Trim();
+            string t = (sheet == null || sheet.Title == null) ? "" : sheet.Title.Trim();
+            if (n.Length > 0 && t.Length > 0) return n + " - " + t;
+            if (t.Length > 0) return t;
+            if (n.Length > 0) return n;
+            return "(không tên)";
         }
 
         private void LoadPlotStyles()
