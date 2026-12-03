@@ -14,9 +14,12 @@
 		<PlatformTarget>x64</PlatformTarget>
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
+		<DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**;Installer\**</DefaultItemExcludes>
 		<OutputPath Condition="'$(OutputPath)' == ''">bin\$(CadApiGroup)\$(Configuration)\</OutputPath>
 		<AcadRoot Condition="'$(AcadRoot)' == ''">C:\Program Files\Autodesk\AutoCAD $(CadYear)\</AcadRoot>
+		<PayloadZip Condition="'$(PayloadZip)' == ''">$(MSBuildProjectDirectory)\Installer\Payload\payload.zip</PayloadZip>
+		<InstallerProject Condition="'$(InstallerProject)' == ''">$(MSBuildProjectDirectory)\Installer\EXE-comp.csproj</InstallerProject>
+		<InstallerConfiguration Condition="'$(InstallerConfiguration)' == ''">$(Configuration)</InstallerConfiguration>
 		<SheetSetTlb Condition="'$(SheetSetTlb)' == '' and '$(CadApiGroup)' == 'R23'">C:\Program Files\Common Files\Autodesk Shared\AcSmComponents23.tlb</SheetSetTlb>
 		<SheetSetTlb Condition="'$(SheetSetTlb)' == '' and '$(CadApiGroup)' == 'R24'">C:\Program Files\Common Files\Autodesk Shared\AcSmComponents24.tlb</SheetSetTlb>
 		<SheetSetTlb Condition="'$(SheetSetTlb)' == '' and '$(CadApiGroup)' == 'R25'">C:\Program Files\Common Files\Autodesk Shared\AcSmComponents25.tlb</SheetSetTlb>
@@ -92,6 +95,17 @@
 			Targets="Restore;Build"
 			BuildInParallel="false"
 			Properties="Configuration=$(Configuration);CadApiGroup=R25;CadYear=2026;BuildAllApiGroups=true;BaseIntermediateOutputPath=obj\R25\;MSBuildProjectExtensionsPath=obj\R25\;IntermediateOutputPath=obj\R25\$(Configuration)\;OutputPath=bin\R25\$(Configuration)\" />
+	</Target>
+
+	<Target Name="PackagePayload" AfterTargets="BuildOtherApiGroups" Condition="'$(BuildAllApiGroups)' != 'true' and '$(DesignTimeBuild)' != 'true'">
+		<Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\PackagePayload.ps1&quot; -PayloadZip &quot;$(PayloadZip)&quot; -R23Output &quot;$(MSBuildProjectDirectory)\bin\R23\$(Configuration)&quot; -R24Output &quot;$(MSBuildProjectDirectory)\bin\R24\$(Configuration)&quot; -R25Output &quot;$(MSBuildProjectDirectory)\bin\R25\$(Configuration)&quot;" />
+	</Target>
+
+	<Target Name="BuildInstaller" AfterTargets="PackagePayload" Condition="'$(BuildAllApiGroups)' != 'true' and '$(DesignTimeBuild)' != 'true'">
+		<MSBuild Projects="$(InstallerProject)"
+			Targets="Build"
+			BuildInParallel="false"
+			Properties="Configuration=$(InstallerConfiguration);Platform=AnyCPU" />
 	</Target>
 
 	<Target Name="BuildOtherApiGroups" AfterTargets="Build" Condition="'$(BuildAllApiGroups)' != 'true'">
