@@ -99,7 +99,7 @@ namespace CADtools
 
             // ===== Card 1: Sheet Set & ten file PDF =====
             card1 = MakeCard(16, 10, 712, 150, "1. Sheet Set & tên file PDF", AnchorStyles.Top | AnchorStyles.Left, true);
-            card1.Controls.Add(FieldLabel("Tệp Sheet Set (.dst)", 14, 32, 300));
+            card1.Controls.Add(FieldLabel("Tệp Sheet Set (.dst)", 14, 30, 300));
             txtDstPath = new TextBox
             {
                 Left = 14, Top = 48, Width = 612, Height = 25,
@@ -129,10 +129,10 @@ namespace CADtools
             };
             card1.Controls.Add(btnDstBrowse);
 
-            card1.Controls.Add(FieldLabel("Tên file PDF", 14, 77, 300));
+            card1.Controls.Add(FieldLabel("Tên file PDF", 14, 74, 300));
             txtTemplate = new TextBox
             {
-                Left = 14, Top = 92, Width = 396, Height = 25,
+                Left = 14, Top = 94, Width = 396, Height = 25,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
                 Text = "$(SheetNumber)-Sht$(SHT)-($(Revision))"
@@ -141,11 +141,11 @@ namespace CADtools
             card1.Controls.Add(txtTemplate);
 
             // Add Field dang dropdown + nut Add cung hang Ten file PDF: chon field roi bam Add de chen $(Field) vao ten file PDF
-            var lblAdd = FieldLabel("Add Field:", 418, 77, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
-            cbField = new ComboBox { Left = 418, Top = 92, Width = 208, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblAdd = FieldLabel("Add Field:", 418, 74, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
+            cbField = new ComboBox { Left = 418, Top = 94, Width = 208, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             BuildFieldList();
             card1.Controls.Add(cbField);
-            btnAddField = new RoundedButton { Text = "Add", Left = 634, Top = 91, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnAddField = new RoundedButton { Text = "Add", Left = 634, Top = 93, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StyleSecondary(btnAddField);
             btnAddField.Click += (s, e) => InsertFieldToken();
             card1.Controls.Add(btnAddField);
@@ -156,7 +156,7 @@ namespace CADtools
             chkMerged.CheckedChanged += (s, e) => UpdateAllPreviews();
             card2.Controls.Add(chkMerged);
 
-            card2.Controls.Add(FieldLabel("Thư mục lưu PDF", 14, 32, 300));
+            card2.Controls.Add(FieldLabel("Thư mục lưu PDF", 14, 30, 300));
             txtOutDir = new TextBox
             {
                 Left = 14, Top = 48, Width = 612, Height = 25,
@@ -177,25 +177,25 @@ namespace CADtools
             };
             card2.Controls.Add(btnBrowse);
 
-            var lblPaper = FieldLabel("Khổ giấy", 238, 77, 80); lblPaper.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblPaper);
-            cbPaper = new ComboBox { Left = 238, Top = 92, Width = 70, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblPaper = FieldLabel("Khổ giấy", 238, 74, 80); lblPaper.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblPaper);
+            cbPaper = new ComboBox { Left = 238, Top = 94, Width = 70, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             cbPaper.Items.AddRange(new object[] { "A0", "A1", "A2", "A3" });
             cbPaper.SelectedItem = "A3";
             card2.Controls.Add(cbPaper);
-            var lblStyle = FieldLabel("Nét in", 316, 77, 150); lblStyle.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblStyle);
-            cbStyle = new ComboBox { Left = 316, Top = 92, Width = 166, DropDownWidth = 280, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblStyle = FieldLabel("Nét in", 316, 74, 150); lblStyle.Anchor = AnchorStyles.Top | AnchorStyles.Right; card2.Controls.Add(lblStyle);
+            cbStyle = new ComboBox { Left = 316, Top = 94, Width = 166, DropDownWidth = 280, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             LoadPlotStyles();
             card2.Controls.Add(cbStyle);
 
             // Hai cum in TACH RO: [Publish to PDF] | [Kho giay + Net in + In PDF tuy chon].
             // Hai nut in van NGANG NHAU: cung kich thuoc, cung style primary xanh la.
-            var sepPrint = new Panel { Left = 222, Top = 77, Width = 1, Height = 44, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var sepPrint = new Panel { Left = 222, Top = 74, Width = 1, Height = 47, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             card2.Controls.Add(sepPrint);
-            btnPrint = new RoundedButton { Text = "Publish to PDF", Left = 14, Top = 90, Width = 192, Height = 29 };
+            btnPrint = new RoundedButton { Text = "Publish to PDF", Left = 14, Top = 92, Width = 192, Height = 29 };
             StylePrimary(btnPrint);
             btnPrint.Click += (s, e) => { CommitAll(); Action = SsmAction.Print; DialogResult = DialogResult.OK; Close(); }; // MODELESS: DialogResult khong tu dong dong form, phai Close() thi lenh in moi chay
             card2.Controls.Add(btnPrint);
-            btnPrintOptions = new RoundedButton { Text = "In PDF tùy chọn", Left = 490, Top = 90, Width = 192, Height = 29, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnPrintOptions = new RoundedButton { Text = "In PDF tùy chọn", Left = 490, Top = 92, Width = 192, Height = 29, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             StylePrimary(btnPrintOptions);
             btnPrintOptions.Click += (s, e) => { CommitAll(); Action = SsmAction.PrintWithOptions; DialogResult = DialogResult.OK; Close(); }; // MODELESS: nhu nut Publish to PDF
             card2.Controls.Add(btnPrintOptions);
@@ -204,7 +204,7 @@ namespace CADtools
             {
                 Text = "Publish to PDF: Xuất PDF theo định dạng sẵn của Sheetset; In PDF tùy chọn: Xuất PDF theo khổ giấy và nét in tùy chọn khác",
                 Left = 14,
-                Top = 121,
+                Top = 123,
                 Width = 668,
                 Height = 24,
                 Font = new Font("Segoe UI", 8.5f),

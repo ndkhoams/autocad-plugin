@@ -526,7 +526,7 @@ namespace CADtools
             _card1 = card1;
             card1.Margin = new Padding(0, 0, 4, 0);
 
-            card1.Controls.Add(FieldLabel("Khung tên", 14, 32, 200));
+            card1.Controls.Add(FieldLabel("Khung tên", 14, 30, 200));
             _txtBlockName.Left = 14; _txtBlockName.Top = 48; _txtBlockName.Width = 574; _txtBlockName.Height = 25;
             _txtBlockName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_txtBlockName);
@@ -554,12 +554,12 @@ namespace CADtools
             PlaceBtn(card1, _btnFilterWindow, 304, 82, 137);
             PlaceBtn(card1, _btnRefresh, 449, 82, 137);
             StylePrimary(_btnRefresh); // Search mau xanh primary cho noi bat nhu nut In PDF
-            _lblSort = FieldLabel("Sắp xếp", 14, 116, 240); card1.Controls.Add(_lblSort);
-            _cbSortOrder.Left = 14; _cbSortOrder.Top = 131; _cbSortOrder.Width = 283; _cbSortOrder.Height = 25;
+            _lblSort = FieldLabel("Sắp xếp", 14, 112, 240); card1.Controls.Add(_lblSort);
+            _cbSortOrder.Left = 14; _cbSortOrder.Top = 133; _cbSortOrder.Width = 283; _cbSortOrder.Height = 25;
             _cbSortOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbSortOrder);
-            _lblCorner = FieldLabel("Góc so sánh", 305, 116, 240); card1.Controls.Add(_lblCorner);
-            _cbCompareCorner.Left = 305; _cbCompareCorner.Top = 131; _cbCompareCorner.Width = 283; _cbCompareCorner.Height = 25;
+            _lblCorner = FieldLabel("Góc so sánh", 305, 112, 240); card1.Controls.Add(_lblCorner);
+            _cbCompareCorner.Left = 305; _cbCompareCorner.Top = 133; _cbCompareCorner.Width = 283; _cbCompareCorner.Height = 25;
             _cbCompareCorner.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card1.Controls.Add(_cbCompareCorner);
             top.Controls.Add(card1, 0, 0);
@@ -569,7 +569,7 @@ namespace CADtools
             _card2 = card2;
             card2.Margin = new Padding(4, 0, 0, 0);
 
-            card2.Controls.Add(FieldLabel("Thư mục PDF", 14, 32, 300));
+            card2.Controls.Add(FieldLabel("Thư mục PDF", 14, 30, 300));
             _txtOutDir.Left = 14; _txtOutDir.Top = 48; _txtOutDir.Width = 516; _txtOutDir.Height = 25;
             _txtOutDir.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_txtOutDir);
@@ -577,12 +577,12 @@ namespace CADtools
             _btnBrowseOut.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             StyleSecondary(_btnBrowseOut);
             card2.Controls.Add(_btnBrowseOut);
-            card2.Controls.Add(FieldLabel("Khổ giấy", 14, 77, 90));
-            _cbPaper.Left = 14; _cbPaper.Top = 92; _cbPaper.Width = 150; _cbPaper.Height = 25;
+            card2.Controls.Add(FieldLabel("Khổ giấy", 14, 74, 90));
+            _cbPaper.Left = 14; _cbPaper.Top = 95; _cbPaper.Width = 150; _cbPaper.Height = 25;
             _cbPaper.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_cbPaper);
-            card2.Controls.Add(FieldLabel("Nét in", 172, 77, 240));
-            _cbStyle.Left = 172; _cbStyle.Top = 92; _cbStyle.Width = 416; _cbStyle.Height = 25;
+            card2.Controls.Add(FieldLabel("Nét in", 172, 74, 240));
+            _cbStyle.Left = 172; _cbStyle.Top = 95; _cbStyle.Width = 416; _cbStyle.Height = 25;
             _cbStyle.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             try { _cbStyle.DropDownWidth = 300; } catch { }
             card2.Controls.Add(_cbStyle);
@@ -1340,7 +1340,8 @@ namespace CADtools
         {
             try
             {
-                // Giữ nguyên cửa sổ tool khi pick trên bản vẽ (không tự ẩn/tắt khi click ra ngoài)
+                // Tạm ẩn cửa sổ tool để pick đối tượng trên bản vẽ; finally hiện lại.
+                try { this.Hide(); } catch { }
 
                 while (true)
                 {
@@ -1418,8 +1419,9 @@ namespace CADtools
             }
             finally
             {
-                // Chỉ đưa focus về form — KHÔNG RefreshList ở đây: quét danh sách là việc của nút Search.
-                try { this.Activate(); } catch { }
+                // Hiện lại cửa sổ tool sau khi pick (đã ẩn tạm lúc pick) + đưa focus về form.
+                // KHÔNG RefreshList ở đây: quét danh sách là việc của nút Search.
+                try { this.Show(); this.Activate(); } catch { }
             }
         }
 
@@ -1445,7 +1447,8 @@ namespace CADtools
         {
             try
             {
-                // Giữ nguyên cửa sổ tool khi pick trên bản vẽ (không tự ẩn/tắt khi click ra ngoài)
+                // Tạm ẩn cửa sổ tool để pick đối tượng trên bản vẽ; finally hiện lại.
+                try { this.Hide(); } catch { }
 
                 while (true)
                 {
@@ -1496,7 +1499,7 @@ namespace CADtools
             }
             finally
             {
-                try { this.Activate(); } catch { }
+                try { this.Show(); this.Activate(); } catch { }
             }
         }
 
@@ -1507,13 +1510,14 @@ namespace CADtools
             HashSet<string> picked = null;
             try
             {
-                // Giữ nguyên cửa sổ tool khi quét vùng trên bản vẽ (không tự ẩn/tắt khi click ra ngoài)
+                // Tạm ẩn cửa sổ tool để quét vùng trên bản vẽ; finally hiện lại.
+                try { this.Hide(); } catch { }
 
                 picked = _logic.PromptSelectBlockHandles(_ed);
             }
             finally
             {
-                try { this.Activate(); } catch { }
+                try { this.Show(); this.Activate(); } catch { }
             }
 
             if (picked != null && picked.Count > 0)
