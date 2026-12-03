@@ -586,13 +586,13 @@ namespace CADtools
             _cbStyle.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             try { _cbStyle.DropDownWidth = 300; } catch { }
             card2.Controls.Add(_cbStyle);
-            _chkCombinePdf.Left = 14; _chkCombinePdf.Top = 154; _chkCombinePdf.AutoSize = true;
+            _chkCombinePdf.Left = 14; _chkCombinePdf.Top = 164; _chkCombinePdf.AutoSize = true;
             card2.Controls.Add(_chkCombinePdf);
-            _txtCombinedPdfName.Left = 170; _txtCombinedPdfName.Top = 152; _txtCombinedPdfName.Width = 260; _txtCombinedPdfName.Height = 25;
+            _txtCombinedPdfName.Left = 170; _txtCombinedPdfName.Top = 162; _txtCombinedPdfName.Width = 260; _txtCombinedPdfName.Height = 25;
             _txtCombinedPdfName.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             card2.Controls.Add(_txtCombinedPdfName);
             // Nut In PDF nam trong Card2, cung hang voi o ten file gop (ben phai)
-            _btnPrint.Left = 438; _btnPrint.Top = 150; _btnPrint.Width = 150; _btnPrint.Height = 29;
+            _btnPrint.Left = 438; _btnPrint.Top = 160; _btnPrint.Width = 150; _btnPrint.Height = 29;
             _btnPrint.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             StylePrimary(_btnPrint);
             card2.Controls.Add(_btnPrint);
