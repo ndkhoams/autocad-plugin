@@ -35,7 +35,7 @@ namespace CADtools
         private CheckBox chkMerged;
         private CheckBox chkFullColumns;
         private DataGridView dgv;
-        private Button btnBrowse, btnPrint, btnPrintOptions, btnSave, btnExport, btnCancel, btnAll, btnNone, btnDelete, btnCopyPageSetup;
+        private Button btnBrowse, btnPrint, btnPrintOptions, btnSave, btnExport, btnCancel, btnAll, btnNone, btnDelete, btnCopyPageSetup, btnToggleSubsets;
         private ComboBox cbPaper, cbStyle;
         private Label lblSelInfo;
         private readonly HashSet<SheetInfo> _excluded = new HashSet<SheetInfo>();
@@ -224,12 +224,18 @@ namespace CADtools
                 Text = "Publish to PDF: Xuất PDF theo định dạng sẵn của Sheetset; In tùy chọn: Xuất PDF theo khổ giấy và nét in tùy chọn khác",
                 Left = 20,
                 Top = 136 + dy,
-                Width = rightEdge - 20,
+                Width = rightEdge - 20 - 186,
                 Height = 24,
                 ForeColor = Color.Gray,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
             };
             Controls.Add(lblHint);
+
+            // Nut thu gon/bung toan bo subset (nhan doi theo trang thai hien tai).
+            btnToggleSubsets = new Button { Text = "Thu gọn tất cả subset", Left = rightEdge - 176, Top = 134 + dy, Width = 176, Height = 26, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            btnToggleSubsets.Click += (s, e) => ToggleAllSubsets();
+            Controls.Add(btnToggleSubsets);
+            UpdateSubsetToggleText();
 
             dgv = new DataGridView
             {
@@ -866,6 +872,48 @@ namespace CADtools
             catch { }
         }
 
+        // Thu gon/bung TAT CA subset: con subset nao dang bung -> thu gon het;
+        // tat ca da thu gon -> bung het. (Bam +/- o cot STT van thu gon tung subset nhu cu.)
+        private void ToggleAllSubsets()
+        {
+            try
+            {
+                bool anyExpanded = false;
+                foreach (var s in _sheets)
+                {
+                    string subset = (s.SubsetPath ?? "").Trim();
+                    bool collapsed = _subsetCollapsed.ContainsKey(subset) && _subsetCollapsed[subset];
+                    if (!collapsed) { anyExpanded = true; break; }
+                }
+                foreach (var s in _sheets)
+                {
+                    string subset = (s.SubsetPath ?? "").Trim();
+                    _subsetCollapsed[subset] = anyExpanded;
+                }
+                BuildRows();
+                UpdateAllPreviews();
+                UpdateSelectionInfo();
+            }
+            catch { }
+        }
+
+        private void UpdateSubsetToggleText()
+        {
+            try
+            {
+                if (btnToggleSubsets == null) return;
+                bool allCollapsed = _sheets.Count > 0;
+                foreach (var s in _sheets)
+                {
+                    string subset = (s.SubsetPath ?? "").Trim();
+                    bool collapsed = _subsetCollapsed.ContainsKey(subset) && _subsetCollapsed[subset];
+                    if (!collapsed) { allCollapsed = false; break; }
+                }
+                btnToggleSubsets.Text = allCollapsed ? "Bung tất cả subset" : "Thu gọn tất cả subset";
+            }
+            catch { }
+        }
+
         private void LoadPlotStyles()
         {
             try
@@ -1029,6 +1077,7 @@ namespace CADtools
                 }
             }
             finally { _bulk = false; try { dgv.ResumeLayout(); } catch { } }
+            UpdateSubsetToggleText();
         }
 
         private void SyncChecks()
