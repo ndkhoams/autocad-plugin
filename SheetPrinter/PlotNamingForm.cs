@@ -742,7 +742,6 @@ namespace CADtools
 
         private void RestoreWindowBounds()
         {
-            int diagH0 = Height;
             try
             {
                 string f = WindowBoundsFile();
@@ -773,7 +772,6 @@ namespace CADtools
                     if (Right > wa.Right) Left = wa.Right - Width;
                     if (Bottom > wa.Bottom) Top = wa.Bottom - Height;
                 }
-                try { Text = Text.Split('|')[0].TrimEnd() + " | WS:" + WindowState + " H:" + diagH0 + "->" + Height + " waH:" + wa.Height + " B:" + Bottom + "/" + wa.Bottom; } catch { }
             }
             catch { }
         }
@@ -1363,7 +1361,7 @@ namespace CADtools
         // Panel card: nen trang, vien #E5E7EB, bo goc 10px
         private class CardPanel : Panel
         {
-            public CardPanel() { DoubleBuffered = true; BackColor = Color.White; }
+            public CardPanel() { DoubleBuffered = true; ResizeRedraw = true; BackColor = Color.White; }
 
             protected override void OnPaint(PaintEventArgs e)
             {
@@ -1409,6 +1407,7 @@ namespace CADtools
                 FlatStyle = FlatStyle.Flat;
                 FlatAppearance.BorderSize = 0;
                 DoubleBuffered = true;
+                ResizeRedraw = true;
             }
 
             protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _hover = true; Invalidate(); }

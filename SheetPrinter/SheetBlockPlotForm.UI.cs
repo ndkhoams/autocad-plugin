@@ -1610,7 +1610,7 @@ namespace CADtools
 
         private class CardPanel : Panel
         {
-            public CardPanel() { DoubleBuffered = true; BackColor = Color.White; }
+            public CardPanel() { DoubleBuffered = true; ResizeRedraw = true; BackColor = Color.White; }
 
             protected override void OnPaint(PaintEventArgs e)
             {
@@ -1656,6 +1656,7 @@ namespace CADtools
                 FlatStyle = FlatStyle.Flat;
                 FlatAppearance.BorderSize = 0;
                 DoubleBuffered = true;
+                ResizeRedraw = true;
             }
 
             protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _hover = true; Invalidate(); }
