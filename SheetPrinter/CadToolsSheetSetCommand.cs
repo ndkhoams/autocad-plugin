@@ -97,6 +97,17 @@ namespace CADtools
     public class CadToolsSheetSetCommand
     {
 
+        // Hien form modal bang vong lap .NET (ShowDialog voi owner = cua so chinh AutoCAD)
+        // thay cho Application.ShowModalDialog: ban native cua AutoCAD bi dong form (tra Cancel)
+        // khi user chuyen sang ung dung khac (loi da biet cua ShowModalDialog, Autodesk forum 5220951).
+        private static DialogResult ShowModalNet(Form form)
+        {
+            var owner = new NativeWindow();
+            owner.AssignHandle(AcadApp.MainWindow.Handle);
+            try { return form.ShowDialog(owner); }
+            finally { owner.ReleaseHandle(); }
+        }
+
         [CommandMethod("SSP", CommandFlags.Session)]
         public void BatchPdfSsm()
         {
@@ -178,7 +189,7 @@ namespace CADtools
                 // Giu form SSP luon noi tren cung: click ra ban ve / chuyen ung dung khong lam form bien mat xuong duoi CAD
                 form.TopMost = true;
                 {
-                    var dlgResult = AcadApp.ShowModalDialog(form);
+                    var dlgResult = ShowModalNet(form);
 
                     // Thu thap sheet da xoa NGAY khi form dong: form da go chung khoi danh sach
                     // chinh (sheets) nen Release(sheets) o cuoi lenh khong con thay chung nua —
@@ -246,7 +257,7 @@ namespace CADtools
                     paperMedia = form.PaperMedia;
                     plotStyle = form.PlotStyle;
                     selected = form.SelectedSheets;
-                    // deletedSheets da thu thap ngay sau ShowModalDialog o tren.
+                    // deletedSheets da thu thap ngay sau khi form dong o tren.
                     form.Dispose();
                 }
 
@@ -822,7 +833,7 @@ namespace CADtools
 
             if (choices.Count <= 1) return choices.Count == 1 ? choices[0].Path : "";
             using (var form = new SheetSetSelectionForm(choices))
-                return AcadApp.ShowModalDialog(form) == DialogResult.OK ? form.SelectedPath : "";
+                return ShowModalNet(form) == DialogResult.OK ? form.SelectedPath : "";
         }
 
         private static string GetDatabaseFileName(SheetInfo sheet)
