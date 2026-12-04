@@ -759,21 +759,21 @@ namespace CADtools
                     {
                         StartPosition = FormStartPosition.Manual;
                         Bounds = new Rectangle(x, y, w, h);
-                        if (max) WindowState = FormWindowState.Maximized;
+                        // Khong khoi phuc Maximized: mo cua so thuong + kep vao vung lam viec de hang nut footer luon hien
                     }
                 }
                 // Kep cua so trong vung lam viec cua man hinh: tranh hang nut footer lot xuong duoi taskbar
+                var wa = Screen.FromControl(this).WorkingArea;
                 if (WindowState == FormWindowState.Normal)
                 {
-                    var wa = Screen.FromControl(this).WorkingArea;
                     if (Width > wa.Width) Width = wa.Width;
                     if (Height > wa.Height) Height = wa.Height;
                     if (Left < wa.Left) Left = wa.Left;
                     if (Top < wa.Top) Top = wa.Top;
                     if (Right > wa.Right) Left = wa.Right - Width;
                     if (Bottom > wa.Bottom) Top = wa.Bottom - Height;
-                    try { Text = Text.Split('|')[0].TrimEnd() + " | H:" + diagH0 + "->" + Height + " waH:" + wa.Height + " B:" + Bottom + "/" + wa.Bottom; } catch { }
                 }
+                try { Text = Text.Split('|')[0].TrimEnd() + " | WS:" + WindowState + " H:" + diagH0 + "->" + Height + " waH:" + wa.Height + " B:" + Bottom + "/" + wa.Bottom; } catch { }
             }
             catch { }
         }
