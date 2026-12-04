@@ -721,7 +721,13 @@ namespace CADtools
 
             Resize += (s, e) => LayoutTopCards();
             Load += (s, e) => RestoreWindowBounds();
-            Shown += (s, e) => RestoreWindowBounds();
+            Shown += (s, e) =>
+            {
+                RestoreWindowBounds();
+                var t = new System.Windows.Forms.Timer { Interval = 200 };
+                t.Tick += (s2, e2) => { t.Stop(); t.Dispose(); RestoreWindowBounds(); };
+                t.Start();
+            };
             FormClosed += (s, e) => SaveWindowBounds();
             LayoutTopCards();
         }
@@ -736,6 +742,7 @@ namespace CADtools
 
         private void RestoreWindowBounds()
         {
+            int diagH0 = Height;
             try
             {
                 string f = WindowBoundsFile();
@@ -765,6 +772,7 @@ namespace CADtools
                     if (Top < wa.Top) Top = wa.Top;
                     if (Right > wa.Right) Left = wa.Right - Width;
                     if (Bottom > wa.Bottom) Top = wa.Bottom - Height;
+                    try { Text = Text.Split('|')[0].TrimEnd() + " | H:" + diagH0 + "->" + Height + " waH:" + wa.Height + " B:" + Bottom + "/" + wa.Bottom; } catch { }
                 }
             }
             catch { }
