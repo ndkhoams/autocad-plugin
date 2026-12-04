@@ -216,7 +216,7 @@ namespace CADtools
 
 
             // ===== Card 3: Danh sach sheet =====
-            var card3 = MakeCard(16, 198, 1428, 576, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
+            var card3 = MakeCard(16, 198, 1428, 546, "3. Danh sách sheet", AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, false);
             // Tick hien day du cot / bo tick = ban rut gon (an Rev, Rev Date, Issue Purpose, SHT, CONT).
             // Lua chon duoc nho qua cac lan chay SSP (%AppData%\CADtools\SSP_FullColumns.txt).
             chkFullColumns = new CheckBox { Text = "Hiện đầy đủ cột", Left = 230, Top = 9, AutoSize = true, Checked = LoadFullColumnsPref() };
