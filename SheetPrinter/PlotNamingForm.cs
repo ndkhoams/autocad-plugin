@@ -236,6 +236,9 @@ namespace CADtools
             StyleSecondary(btnDelete);
             btnDelete.Click += (s, e) => DeleteCheckedSheets();
             card3.Controls.Add(btnDelete);
+            FitButton(btnCopyPageSetup); FitButton(btnDelete);
+            btnDelete.Left = 1414 - btnDelete.Width;
+            btnCopyPageSetup.Left = btnDelete.Left - 8 - btnCopyPageSetup.Width;
             var div3 = new Panel { Left = 14, Top = 36, Width = 1400, Height = 1, BackColor = VcBorder, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
             card3.Controls.Add(div3);
             dgv = new DataGridView
@@ -669,7 +672,7 @@ namespace CADtools
             Controls.Add(btnExport);
 
             btnSave = new RoundedButton { Text = "Lưu Sheet Set", Left = 1186, Top = btnTop, Width = 150, Height = 32, Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
-            StyleSecondary(btnSave);
+            StylePrimary(btnSave);
             btnSave.Click += (s, e) =>
             {
                 try
@@ -710,6 +713,11 @@ namespace CADtools
             StyleSecondary(btnCancel);
 
             Controls.Add(btnSave); Controls.Add(btnCancel);
+            FitButton(btnAll); FitButton(btnNone); FitButton(btnExport); FitButton(btnSave); FitButton(btnCancel);
+            btnNone.Left = btnAll.Left + btnAll.Width + 8;
+            btnCancel.Left = 1440 - btnCancel.Width;
+            btnSave.Left = btnCancel.Left - 8 - btnSave.Width;
+            btnExport.Left = btnSave.Left - 8 - btnExport.Width;
             btnCancel.Click += (s, e) => { try { Close(); } catch { } }; // MODELESS: DialogResult=Cancel khong tu dong dong form
 
             ApplyColumnVisibility();
@@ -1336,6 +1344,12 @@ namespace CADtools
         private static Label FieldLabel(string text, int left, int top, int width)
         {
             return new Label { Text = text, Left = left, Top = top, AutoSize = true, Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = VcLabel };
+        }
+
+        // Thu gon chieu rong nut vua text (do bang TextRenderer + dem 28px)
+        private static void FitButton(Button b)
+        {
+            b.Width = TextRenderer.MeasureText(b.Text, b.Font).Width + 28;
         }
 
         private static void StylePrimary(Button b)
