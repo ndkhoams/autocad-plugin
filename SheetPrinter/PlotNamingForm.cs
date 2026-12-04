@@ -720,6 +720,7 @@ namespace CADtools
             UpdateSelectionInfo();
 
             Resize += (s, e) => LayoutTopCards();
+            Load += (s, e) => RestoreWindowBounds();
             Shown += (s, e) => RestoreWindowBounds();
             FormClosed += (s, e) => SaveWindowBounds();
             LayoutTopCards();
