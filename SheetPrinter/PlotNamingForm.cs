@@ -132,7 +132,7 @@ namespace CADtools
             card1.Controls.Add(FieldLabel("Tên file PDF", 14, 94, 300));
             txtTemplate = new TextBox
             {
-                Left = 14, Top = 127, Width = 396, Height = 25,
+                Left = 14, Top = 127, Width = 454, Height = 25,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = BorderStyle.FixedSingle,
                 Text = "$(SheetNumber)-Sht$(SHT)-($(Revision))"
@@ -141,8 +141,8 @@ namespace CADtools
             card1.Controls.Add(txtTemplate);
 
             // Add Field dang dropdown + nut Add cung hang Ten file PDF: chon field roi bam Add de chen $(Field) vao ten file PDF
-            var lblAdd = FieldLabel("Add Field:", 418, 94, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
-            cbField = new ComboBox { Left = 418, Top = 127, Width = 208, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblAdd = FieldLabel("Add Field:", 476, 94, 170); lblAdd.Anchor = AnchorStyles.Top | AnchorStyles.Right; card1.Controls.Add(lblAdd);
+            cbField = new ComboBox { Left = 476, Top = 127, Width = 150, Height = 25, DropDownStyle = ComboBoxStyle.DropDownList, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             BuildFieldList();
             card1.Controls.Add(cbField);
             btnAddField = new RoundedButton { Text = "Add", Left = 634, Top = 126, Width = 48, Height = 27, Anchor = AnchorStyles.Top | AnchorStyles.Right };
