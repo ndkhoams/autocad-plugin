@@ -720,7 +720,68 @@ namespace CADtools
             UpdateSelectionInfo();
 
             Resize += (s, e) => LayoutTopCards();
+            Shown += (s, e) => RestoreWindowBounds();
+            FormClosed += (s, e) => SaveWindowBounds();
             LayoutTopCards();
+        }
+
+        // Nho vi tri + kich thuoc cua so SSP qua cac lan chay (%AppData%\CADtools\SSP_Window.txt)
+        // — thay cho viec AutoCAD tu nho khi dung ShowModalDialog (nay da chuyen sang ShowDialog .NET).
+        private static string WindowBoundsFile()
+        {
+            try { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CADtools", "SSP_Window.txt"); }
+            catch { return null; }
+        }
+
+        private void RestoreWindowBounds()
+        {
+            try
+            {
+                string f = WindowBoundsFile();
+                if (f != null && File.Exists(f))
+                {
+                    string[] parts = File.ReadAllText(f).Trim().Split(',');
+                    bool max = parts.Length == 5 && parts[0] == "MAX";
+                    int i = max ? 1 : 0;
+                    int x, y, w, h;
+                    if (parts.Length >= i + 4
+                        && int.TryParse(parts[i], out x) && int.TryParse(parts[i + 1], out y)
+                        && int.TryParse(parts[i + 2], out w) && int.TryParse(parts[i + 3], out h)
+                        && w >= MinimumSize.Width && h >= MinimumSize.Height)
+                    {
+                        StartPosition = FormStartPosition.Manual;
+                        Bounds = new Rectangle(x, y, w, h);
+                        if (max) WindowState = FormWindowState.Maximized;
+                    }
+                }
+                // Kep cua so trong vung lam viec cua man hinh: tranh hang nut footer lot xuong duoi taskbar
+                if (WindowState == FormWindowState.Normal)
+                {
+                    var wa = Screen.FromControl(this).WorkingArea;
+                    if (Width > wa.Width) Width = wa.Width;
+                    if (Height > wa.Height) Height = wa.Height;
+                    if (Left < wa.Left) Left = wa.Left;
+                    if (Top < wa.Top) Top = wa.Top;
+                    if (Right > wa.Right) Left = wa.Right - Width;
+                    if (Bottom > wa.Bottom) Top = wa.Bottom - Height;
+                }
+            }
+            catch { }
+        }
+
+        private void SaveWindowBounds()
+        {
+            try
+            {
+                string f = WindowBoundsFile();
+                if (f == null) return;
+                Directory.CreateDirectory(Path.GetDirectoryName(f));
+                Rectangle b = WindowState == FormWindowState.Maximized ? RestoreBounds : Bounds;
+                string s = (WindowState == FormWindowState.Maximized ? "MAX," : "")
+                    + b.X + "," + b.Y + "," + b.Width + "," + b.Height;
+                File.WriteAllText(f, s);
+            }
+            catch { }
         }
 
         // Chia lai chieu rong 2 card tren khi form resize/maximize (giu ti le 712/708, khe 8px)
